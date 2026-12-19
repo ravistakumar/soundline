@@ -1,0 +1,86 @@
+# The soundline GitHub Action: build soundline from this checkout with the job's Go, then run
+# soundline check on a CLAIMS file. docs/action.md says how to use it.
+#
+# Inputs reach the scripts only through env:, never as expressions inside run:, so no input can
+# change a script. Nothing here changes the job's PATH, Go or environment: the build settings
+# below hold for the build step alone, and the binary goes to RUNNER_TEMP.
+name: soundline check
+description: Check a repository's CLAIMS file with soundline, and add the result to the job summary. Needs Go on PATH to build soundline.
+
+inputs:
+  file:
+    description: The CLAIMS file, relative to working-directory.
+    required: false
+    default: CLAIMS
+  working-directory:
+    description: The folder to run soundline check in, relative to the workspace.
+    required: false
+    default: "."
+  args:
+    description: More flags for soundline check, separated by spaces, such as --only tests-pass. They are split on spaces and passed as they are; quotes are not read and no shell expands them.
+    required: false
+    default: ""
+  summary:
+    description: true to append a short report to the job summary, false to leave the summary alone.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Check that Go is on PATH
+      shell: sh
+      run: |
+        if ! command -v go >/dev/null 2>&1; then
+          echo "::error title=soundline::go is not on PATH. The soundline Action builds soundline with the job's Go: add actions/setup-go before this step. See https://github.com/ravistakumar/soundline/blob/main/docs/action.md"
+          exit 1
+        fi
+        go version
+
+    # GOTOOLCHAIN=auto lets a Go older than the one in go.mod fetch the Go that go.mod names.
+    # GOFLAGS, GOWORK, GOOS and GOARCH are cleared in the environment, so that a job that sets them
+    # for its own code still builds a soundline for this runner; settings saved with go env -w
+    # still apply. CGO is off, so no C compiler is needed.
+    - name: Build soundline
+      shell: sh
+      env:
+        GOTOOLCHAIN: auto
+        GOFLAGS: ""
+        GOWORK: "off"
+        GOOS: ""
+        GOARCH: ""
+        CGO_ENABLED: "0"
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        go build -trimpath -o "$RUNNER_TEMP/soundline-action/soundline" ./cmd/soundline
+        "$RUNNER_TEMP/soundline-action/soundline" version
+
+    - name: soundline check
+      shell: sh
+      env:
+        SOUNDLINE_FILE: ${{ inputs.file }}
+        SOUNDLINE_DIR: ${{ inputs.working-directory }}
+        SOUNDLINE_ARGS: ${{ inputs.args }}
+        SOUNDLINE_SUMMARY: ${{ inputs.summary }}
+      run: |
+        # SOUNDLINE_ARGS is split on spaces below, on purpose; set -f keeps * and ? as written.
+        set -f
+        case $SOUNDLINE_SUMMARY in
+        true | false) ;;
+        *)
+          echo "::error title=soundline::the summary input must be true or false."
+          exit 2
+          ;;
+        esac
+        if [ ! -d "$SOUNDLINE_DIR" ]; then
+          echo "::error title=soundline::the working-directory input names no folder in the workspace."
+          exit 2
+        fi
+        cd -- "$SOUNDLINE_DIR"
+        bin="$RUNNER_TEMP/soundline-action/soundline"
+        if [ "$SOUNDLINE_SUMMARY" = true ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          # shellcheck disable=SC2086
+          exec "$bin" check --file "$SOUNDLINE_FILE" --summary "$GITHUB_STEP_SUMMARY" $SOUNDLINE_ARGS
+        fi
+        # shellcheck disable=SC2086
+        exec "$bin" check --file "$SOUNDLINE_FILE" $SOUNDLINE_ARGS

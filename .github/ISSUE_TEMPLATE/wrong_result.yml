@@ -1,0 +1,70 @@
+name: Wrong result
+description: A check passed when it should have failed, or failed when it should have passed, or the page says something that is not so.
+labels: [wrong-result]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A check that passes when it should fail is the worst bug soundline can have: a green build
+        would then mean more than was checked. Thank you for reporting it.
+
+        If the code being checked can cause the wrong result on purpose, to turn a red build green,
+        report it privately instead (see SECURITY.md).
+
+        CLAIMS files and command output can hold tokens, paths and other private text. Remove them
+        before you paste.
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: What was wrong
+      options:
+        - "It passed (ok) when it should have failed"
+        - "It failed when it should have passed"
+        - "It failed with the wrong code, or a message that points to the wrong fix"
+        - "The page (GREEN.md) says something that is not so"
+        - "Something else (say below)"
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: The line soundline printed for it
+      description: The whole line, including the code in brackets at the end when it failed.
+      placeholder: "FAIL  limit tabs: ... [E-LIMIT-REASON]"
+    validations:
+      required: true
+  - type: textarea
+    id: entry
+    attributes:
+      label: The entry in CLAIMS
+      description: The entry's lines, from its `==` heading to the next one, and the file keys if they matter.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: The command, run by hand
+      description: Run the entry's command yourself in the folder that holds CLAIMS, as check does (`/bin/sh -c '...'`), and paste its output and its exit status (`echo $?`). For a count, also the lines of the document it reads.
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: Why the result is wrong
+      description: What you expected, and what in docs/format.md or docs/checks.md says so if you know.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: soundline version or commit
+      description: The output of `soundline version`.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: System and tool versions
+      description: The operating system and its version, and the version of the tool the command runs (`go version`, `node --version`, `python3 --version`).
+    validations:
+      required: true

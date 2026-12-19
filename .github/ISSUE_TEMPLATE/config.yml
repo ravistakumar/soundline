@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ravistakumar/soundline/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue. See SECURITY.md.
+  - name: Read the CLAIMS format
+    url: https://github.com/ravistakumar/soundline/blob/main/docs/format.md
+    about: How a CLAIMS file is written and what each check means, before you report a wrong result.
+  - name: Look up an error code
+    url: https://github.com/ravistakumar/soundline/blob/main/docs/checks.md
+    about: Every check and every code, with what it means and what to do.

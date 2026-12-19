@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a change to what soundline does, or to the CLAIMS format.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What your repository needs to claim or check, and where soundline falls short. The problem before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: How it would work, as lines in a CLAIMS file or as a command and its output.
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Fit
+      description: soundline stays small on purpose. These help a proposal land.
+      options:
+        - label: It keeps the promises in the README ("What soundline never does").
+        - label: A CLAIMS file that passes lint today still passes, and still means the same.
+        - label: It needs nothing outside the Go standard library.

@@ -1,0 +1,50 @@
+name: Bug report
+description: The program did something it should not, or did not do something it should (for a check that passed or failed when it should not have, use "Wrong result").
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. If this is a security problem, stop here and report it
+        privately instead (see SECURITY.md).
+
+        CLAIMS files and command output can hold tokens, paths and other private text. Remove them
+        before you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The smallest CLAIMS file and the commands that show it, in an empty folder if you can.
+      placeholder: |
+        1. printf 'format: 1\n\n== claim tests-pass\nsays: The tests pass.\nlevel: tested\nrun: exit 0\n' > CLAIMS
+        2. soundline check
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: What soundline printed, on stdout and stderr, and its exit status (`echo $?`).
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: soundline version or commit
+      description: The output of `soundline version`, or the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: System
+      description: The operating system and its version, and the shell and tools the CLAIMS commands use (`go version`, `node --version`) if they matter.
+    validations:
+      required: true
