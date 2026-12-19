@@ -1,0 +1,10 @@
+# want: E-FILE-LINE 10
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run:
+    go vet ./...
+# A comment at the left edge ends the block.
+    go test ./...

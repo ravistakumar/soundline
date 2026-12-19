@@ -1,0 +1,8 @@
+# want: E-FILE-LINE 3
+format: 1
+This line is not a key.
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...

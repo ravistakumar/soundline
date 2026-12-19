@@ -1,0 +1,7 @@
+# want: E-FILE-FORMAT 0
+# want: E-FILE-KEY 5
+== claim ok
+says: The tests pass.
+format: 1
+level: tested
+run: go test ./...

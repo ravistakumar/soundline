@@ -1,0 +1,7 @@
+# want: E-FILE-EMPTY 0
+format: 1
+
+== limit no-tabs
+says: A tab does not separate words.
+run: go test -tags limits ./...
+fails-with: tabs are not separators

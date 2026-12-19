@@ -1,0 +1,8 @@
+# want: E-FILE-KEY 8
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+files: main.go

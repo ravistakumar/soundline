@@ -1,0 +1,11 @@
+# want: E-FILE-ID 9
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== claim ok
+says: The second claim has the same ID.
+level: assumed

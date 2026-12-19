@@ -1,0 +1,13 @@
+# want: E-FILE-VALUE 13
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== claim read-parser
+says: The parser was read.
+level: read
+files: parse.go
+digest: md5:d41d8cd98f00b204e9800998ecf8427e

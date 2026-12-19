@@ -1,0 +1,17 @@
+# want: E-FILE-VALUE 5
+# want: E-FILE-VALUE 11
+# want: E-FILE-VALUE 17
+format: 1
+timeout: 1h30m
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+timeout: 90
+
+== limit no-tabs
+says: A tab does not separate words.
+run: go test -tags limits ./...
+fails-with: tabs are not separators
+timeout: 0s

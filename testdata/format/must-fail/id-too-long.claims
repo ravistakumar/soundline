@@ -1,0 +1,6 @@
+# want: E-FILE-ID 4
+format: 1
+
+== claim abcdefghijabcdefghijabcdefghijabcdefghij-abcdefgh
+says: The ID is 49 bytes long.
+level: assumed

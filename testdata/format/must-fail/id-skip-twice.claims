@@ -1,0 +1,17 @@
+# want: E-FILE-ID 16
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== suite go
+run: go test -json ./...
+format: go-test-json
+
+== skip TestLargeFile
+because: It needs a 1 GB file that CI does not have.
+
+== skip TestLargeFile
+because: The same test is named by a second skip.

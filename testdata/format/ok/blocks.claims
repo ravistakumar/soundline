@@ -1,0 +1,56 @@
+# Keys given as blocks, with blank lines inside blocks and after them.
+format: 1
+trusted:
+    CLAIMS
+    src/a.go  src/b.go
+
+== claim block-run
+says:
+    A claim whose says is
+    given as a block.
+level: tested
+run:
+    set -e
+    go build ./...
+
+    if true; then
+        go test ./...
+    fi
+
+
+passes-with:
+    --- PASS: TestA
+    --- PASS: TestB
+note:
+    A note
+    on two lines.
+
+== claim read-block
+says: Files given as a block.
+level: read
+files:
+    a.go
+    docs/
+
+    b.go
+by:
+    a reviewer
+
+== count block-in
+says: A count whose in is a block.
+run:
+    go test -list . . |
+        grep -c '^Test'
+in:
+    README.md: The package has
+    {} tests.
+
+== skip TestBlockReason
+because:
+    It needs a database server,
+    which CI does not start.
+
+== suite go
+run: go test -json ./...
+format:
+    go-test-json

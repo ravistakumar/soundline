@@ -1,0 +1,8 @@
+# The format key may stand anywhere among the file keys.
+title: format comes last
+timeout: 2m
+format: 1
+
+== claim format-last
+says: The format key may come after the other file keys.
+level: assumed

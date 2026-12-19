@@ -1,0 +1,12 @@
+# want: E-FILE-VALUE 12
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== count tests
+says: The tests in the package.
+run: go test -list . . | grep -c '^Test'
+in: README.md: the tests

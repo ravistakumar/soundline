@@ -1,0 +1,12 @@
+# want: E-FILE-KEY 12
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== claim utf8
+says: Input is UTF-8.
+level: assumed
+timeout: 5m

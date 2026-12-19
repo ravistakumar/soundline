@@ -1,0 +1,12 @@
+# want: E-FILE-PATH 12
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== claim argued-design
+says: The design is argued.
+level: argued
+argument: ../DESIGN.md#why

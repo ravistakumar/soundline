@@ -1,0 +1,14 @@
+# want: E-FILE-REASON 14
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== suite go
+run: go test -json ./...
+format: go-test-json
+
+== skip TestNetwork
+because: needs network

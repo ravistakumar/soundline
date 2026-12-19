@@ -1,0 +1,20 @@
+# want: E-FILE-VALUE 14
+# want: E-FILE-VALUE 20
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== limit no-tabs
+says: A tab does not separate words.
+run: go test -tags limits ./...
+fails-with: tabs are not separators
+exit: 126
+
+== limit no-colons
+says: A colon does not separate words.
+run: go test -tags limits ./...
+fails-with: colons are not separators
+exit: 127

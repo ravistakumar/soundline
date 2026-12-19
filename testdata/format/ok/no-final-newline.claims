@@ -1,0 +1,8 @@
+format: 1
+
+== claim last-line
+says: The last line of the file has no line break.
+level: tested
+run:
+    go vet ./...
+    go test ./...

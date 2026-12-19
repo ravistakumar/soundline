@@ -1,0 +1,8 @@
+# want: E-FILE-VALUE 3
+format: 1
+limits-doc: README.md
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...

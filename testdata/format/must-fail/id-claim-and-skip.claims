@@ -1,0 +1,14 @@
+# want: E-FILE-ID 13
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== suite go
+run: go test -json ./...
+format: go-test-json
+
+== skip ok
+because: The test's name is the ID of a claim.

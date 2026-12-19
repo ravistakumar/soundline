@@ -1,0 +1,11 @@
+# want: E-FILE-KEY 9
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== limit no-tabs
+says: A tab does not separate words.
+run: go test -tags limits ./...

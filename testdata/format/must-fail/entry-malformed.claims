@@ -1,0 +1,11 @@
+# want: E-FILE-ENTRY 9
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+==claim no-space
+says: The heading has no space after the equals signs.
+level: assumed

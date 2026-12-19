@@ -1,0 +1,15 @@
+# want: E-FILE-KEY 15
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== suite go
+run: go test -json ./...
+format: go-test-json
+
+== skip TestLargeFile
+because: It needs a 1 GB file that CI does not have.
+timeout: 5m

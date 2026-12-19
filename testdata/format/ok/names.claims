@@ -1,0 +1,17 @@
+# Extra spaces around an ID are trimmed, and a skip's name may hold spaces and punctuation.
+format: 1
+
+== claim  extra-spaces
+says: Spaces between the kind and the ID are not part of the ID.
+level: assumed
+
+== skip suite name > handles spaces (case 2)
+because: JUnit test names often hold spaces and punctuation.
+optional: yes
+
+== skip example.com/pkg.TestFull/sub_case
+because: The full name of a Go test names its package too.
+
+== suite junit
+run: npm test
+format: junit-xml

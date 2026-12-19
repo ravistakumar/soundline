@@ -1,0 +1,8 @@
+# want: E-FILE-KEY 7
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+argument: DESIGN.md#why
+run: go test ./...

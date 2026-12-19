@@ -1,0 +1,86 @@
+# Every kind and every level, with a note on every kind and comments between keys.
+format: 1
+title: every kind
+page: docs/GREEN.md
+timeout: 90s
+trusted: CLAIMS src/main.go
+limits-doc: README.md#limits
+
+== claim proved-sorts
+says: The sort is proved correct.
+level: proved
+run: make proof
+passes-with: All goals proved
+timeout: 2h
+note: The proof covers lists of any length.
+
+== claim tested-counts
+says: Words separated by spaces are counted.
+# A comment between keys.
+level: tested
+run: go test -run 'TestSpaces$' -v .
+passes-with: --- PASS: TestSpaces
+passes-with: ok
+note: The test reads a fixed text.
+
+== claim read-parser
+says: The parser rejects lines it does not know.
+level: read
+files: internal/parse.go docs/format.md
+digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+by: a reviewer
+note: Read before the first release.
+
+== claim argued-no-network
+says: The program opens no network connection.
+level: argued
+argument: DESIGN.md#network
+note: No test can show an absence.
+
+== claim assumed-utf8
+says: Input files are UTF-8.
+level: assumed
+note: Other encodings are not supported.
+
+== limit tabs
+says: A tab does not separate words.
+run: go test -tags limits -run 'TestTabs$' .
+fails-with: tabs are not separators
+fails-with: FAIL
+exit: 1
+timeout: 1m
+note: Tabs may come later.
+
+== count tests
+says: The tests in the package.
+run: go test -list . . | grep -c '^Test'
+in: README.md: {} tests
+in: docs/index.md: There are {} tests.
+timeout: 5m
+note: Counted by go test -list.
+
+# Suites, one of each format.
+== suite go
+run: go test -json ./...
+format: go-test-json
+timeout: 10m
+note: Every package.
+
+== suite junit
+run: npm test
+format: junit-xml
+report: reports/junit.xml
+
+== suite listed
+run: ./list-skips.sh
+format: lines
+
+== skip TestLargeFile
+because: It needs a 1 GB text file, named by WORDCOUNT_LARGE.
+optional: yes
+note: Run it by hand before a release.
+
+== skip TestWindowsPaths
+because: The test runs only on Windows, which CI does not have.
+optional: no
+note: CI runs on macOS and Linux.

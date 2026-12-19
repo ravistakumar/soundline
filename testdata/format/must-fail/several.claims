@@ -1,0 +1,20 @@
+# want: E-FILE-KEY 7
+# want: E-FILE-ID 9
+# want: E-FILE-VALUE 11
+# want: E-FILE-LINE 12
+# want: E-FILE-REASON 20
+format: 1
+colour: green
+
+== claim Bad_ID
+says: Several problems, all reported in line order.
+level: high
+This line is not a key.
+run: go test ./...
+
+== suite go
+run: go test -json ./...
+format: go-test-json
+
+== skip TestNetwork
+because: flaky

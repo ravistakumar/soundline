@@ -1,0 +1,8 @@
+# want: E-FILE-LINE 7
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+    note: An indented key is not a key.
+run: go test ./...

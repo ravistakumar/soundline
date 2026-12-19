@@ -1,0 +1,7 @@
+# want: E-FILE-ID 4
+format: 1
+
+== claim Tests_Pass
+says: The tests pass.
+level: tested
+run: go test ./...

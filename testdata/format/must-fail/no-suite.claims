@@ -1,0 +1,13 @@
+# want: E-FILE-NO-SUITE 9
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== skip TestLargeFile
+because: It needs a 1 GB file that CI does not have.
+
+== skip TestWindows
+because: It runs only on Windows, which CI does not have.

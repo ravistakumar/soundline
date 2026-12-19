@@ -1,0 +1,25 @@
+# Paths are stored cleaned, and a read claim may name the whole folder.
+format: 1
+page: ./out/../GREEN.md
+trusted: ./CLAIMS docs//a.md
+limits-doc: ./README.md#limits
+
+== claim whole-folder
+says: Everything in the folder was read.
+level: read
+files: . ./src/
+
+== claim argued-no-anchor
+says: The argument is a whole file.
+level: argued
+argument: docs/./DESIGN.md
+
+== count in-cleaned
+says: A count whose document path needs cleaning.
+run: echo 3
+in: ./docs/../README.md: {} files
+
+== suite junit
+run: npm test
+format: junit-xml
+report: ./out/junit.xml

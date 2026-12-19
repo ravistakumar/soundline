@@ -1,0 +1,8 @@
+# want: E-FILE-LINE 1
+# Every line ends with CR LF; only the first is reported.
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...

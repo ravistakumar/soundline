@@ -1,0 +1,12 @@
+# want: E-FILE-VALUE 7
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run:
+
+
+== claim second
+says: The block above has no line.
+level: assumed

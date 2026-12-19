@@ -1,0 +1,8 @@
+# want: E-FILE-FORMAT 0
+# The file has no format key.
+title: no format
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...

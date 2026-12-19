@@ -1,0 +1,8 @@
+# want: E-FILE-LINE 5
+format: 1
+
+== claim ok
+says: The tests pass, café.
+level: tested
+run: go test ./...
+note: A second line that is not UTF-8 is not reported again: naïve.

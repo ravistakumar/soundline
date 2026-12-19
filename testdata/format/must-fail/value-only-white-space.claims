@@ -1,0 +1,16 @@
+# want: E-FILE-VALUE 8
+# want: E-FILE-VALUE 14
+# want: E-FILE-VALUE 15
+# A value of nothing but white space is no value: an em space, an ideographic space, a no-break space.
+format: 1
+
+== claim ok
+run:  
+says: The tests pass.
+level: tested
+
+== claim read-parser
+says: The parser was read.
+files: 　
+by:  
+level: read

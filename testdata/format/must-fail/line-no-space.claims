@@ -1,0 +1,8 @@
+# want: E-FILE-LINE 7
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+note:There is no space after the colon.
+run: go test ./...

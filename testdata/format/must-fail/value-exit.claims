@@ -1,0 +1,14 @@
+# want: E-FILE-VALUE 14
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== limit no-tabs
+says: A tab does not separate words.
+run: go test -tags limits ./...
+fails-with: tabs are not separators
+# An exit status is at most 255.
+exit: 256

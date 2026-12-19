@@ -1,0 +1,6 @@
+# want: E-FILE-KEY 4
+format: 1
+
+== claim ok
+level: tested
+run: go test ./...

@@ -1,0 +1,20 @@
+# Lines that start with # are ignored, except inside a block.
+format: 1
+# A comment between file keys.
+title: comments
+
+== claim shell-comments
+# A comment between a heading and its first key.
+says: A run block keeps its own comment lines.
+level: tested
+run:
+    # Build first, then test.
+    go build ./...
+
+    # The tests.
+    go test ./...
+# A comment at the left edge ends the block.
+passes-with:
+    ok
+    # This line is text to find, not a comment.
+note: A note.

@@ -1,0 +1,8 @@
+# want: E-FILE-PATH 3
+format: 1
+trusted: CLAIMS ../other/CLAIMS
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...

@@ -1,0 +1,8 @@
+# want: E-FILE-LINE 5
+format: 1
+
+== claim ok
+Says:
+    The tests pass.
+level: tested
+run: go test ./...

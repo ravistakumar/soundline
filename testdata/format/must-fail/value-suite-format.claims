@@ -1,0 +1,11 @@
+# want: E-FILE-VALUE 11
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== suite tap
+run: prove -r t
+format: tap

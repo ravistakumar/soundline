@@ -1,0 +1,7 @@
+# want: E-FILE-ENTRY 4
+format: 1
+
+== claim
+says: The tests pass.
+level: tested
+run: go test ./...

@@ -1,0 +1,8 @@
+# want: E-FILE-KEY 3
+format: 1
+name: wordcount
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...

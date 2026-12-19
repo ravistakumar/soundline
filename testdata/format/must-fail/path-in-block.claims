@@ -1,0 +1,15 @@
+# want: E-FILE-PATH 15
+format: 1
+
+== claim ok
+says: The tests pass.
+level: tested
+run: go test ./...
+
+== claim read-sources
+says: The sources were read.
+level: read
+files:
+    main.go
+    internal/
+    ../secrets.txt
