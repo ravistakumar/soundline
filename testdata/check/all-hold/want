@@ -1,0 +1,10 @@
+claim counts-words: ok
+claim notes-reviewed: ok
+claim why-sh: ok
+limit tabs: ok
+count test-scripts: ok
+suite listed: ok
+skip TestLargeFile: ok
+trusted CLAIMS: ok
+trusted README.md: ok
+limits-doc README.md#limits: ok

@@ -1,0 +1,75 @@
+# Each check fails, each with its own code. The suites and skips fail in their own fixtures, as a
+# failed suite gives the skips no result.
+format: 1
+page: GREEN.md
+trusted: CLAIMS gone.md
+limits-doc: README.md#limits
+
+== claim exits-one
+says: The tests pass.
+level: tested
+run: echo the test failed; exit 1
+
+== claim tested-nothing
+says: The tests pass, and some test ran.
+level: tested
+run: echo no test files
+passes-with: PASS
+
+== claim not-installed
+says: The linter finds nothing.
+level: tested
+run: no-such-program-anywhere --check
+
+== claim hangs
+says: The server starts.
+level: tested
+run: sleep 5
+timeout: 1s
+
+== claim notes-changed
+says: A person read the notes.
+level: read
+files: notes.txt
+digest: sha256:5b6c461a364ad104cb997120db14775b78bc8255fb8f7598267813dd7b4bbe3e
+
+== claim never-stamped
+says: A person read the notes again.
+level: read
+files: notes.txt
+
+== claim file-gone
+says: A person read the design notes.
+level: read
+files: gone.txt
+digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+
+== claim argument-gone
+says: One pass over the input is enough.
+level: argued
+argument: README.md#one-pass
+
+== limit now-works
+says: Tabs do not separate words.
+run: true
+fails-with: tabs are not separators
+
+== limit other-reason
+says: Files over 2 GB are not read.
+run: echo out of memory; exit 1
+fails-with: file too large
+
+== count stale-number
+says: The number of test scripts.
+run: echo 4
+in: README.md: There are {} test scripts
+
+== count sentence-gone
+says: The number of benchmarks.
+run: echo 2
+in: README.md: {} benchmarks
+
+== count not-a-number
+says: The share of statements covered, in per cent.
+run: echo 83.4
+in: README.md: {}% of statements

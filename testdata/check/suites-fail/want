@@ -1,0 +1,5 @@
+claim shell-runs: ok
+suite exits-one: E-SUITE-FAILED
+suite not-json: E-SUITE-OUTPUT
+suite only-skips: E-SUITE-EMPTY
+suite no-report: E-SUITE-OUTPUT

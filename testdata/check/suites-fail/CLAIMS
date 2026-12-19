@@ -1,0 +1,28 @@
+# Each suite fails, each with its own code, and so the skips give no result.
+format: 1
+
+== claim shell-runs
+says: The shell runs.
+level: tested
+run: true
+
+== suite exits-one
+run: echo TestDatabase; exit 1
+format: lines
+
+== suite not-json
+run: echo PASS
+format: go-test-json
+
+== suite only-skips
+run:
+    echo '<testsuite name="s"><testcase name="a"><skipped/></testcase></testsuite>'
+format: junit-xml
+
+== suite no-report
+run: true
+format: junit-xml
+report: reports/junit.xml
+
+== skip TestDatabase
+because: it needs a database that the build machine lacks

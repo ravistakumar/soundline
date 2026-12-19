@@ -1,0 +1,8 @@
+claim shell-runs: ok
+suite unit: ok
+suite slow: ok
+skip TestDatabase: ok
+skip TestRemoved: E-SKIP-STALE
+skip TestGPU: ok
+skip TestHugeFile: E-SKIP-NO-ENTRY
+skip TestNetwork: E-SKIP-NO-ENTRY

@@ -1,0 +1,13 @@
+# The file's own checks point to the lines of their keys, as the parser found them.
+format: 1
+title: key lines
+
+page: GREEN.md
+trusted:
+    CLAIMS
+    gone.md
+
+== claim shell-runs
+says: The shell runs.
+level: tested
+run: true

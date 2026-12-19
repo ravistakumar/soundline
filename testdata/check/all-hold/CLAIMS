@@ -1,0 +1,47 @@
+# Every kind of entry and every file key, and each check holds.
+format: 1
+title: wordcount
+timeout: 1m
+trusted: CLAIMS README.md
+limits-doc: README.md#limits
+
+== claim counts-words
+says: Words separated by spaces are counted.
+level: tested
+run: sh tests/words.sh
+passes-with: PASS words
+
+== claim notes-reviewed
+says: A person read the notes and found them true.
+level: read
+files: notes.txt
+digest: sha256:0285ff8cc522305ae1044505b08afae557c701219af99670e08cbe0a28c4a556
+by: a maintainer
+
+== claim why-sh
+says: A POSIX shell is all the scripts need.
+level: argued
+argument: README.md#why-sh
+
+== claim posix-shell
+says: The build machine has a POSIX shell.
+level: assumed
+
+== limit tabs
+says: A tab does not separate words.
+run: sh tests/tabs.sh
+fails-with: tabs are not separators
+exit: 3
+
+== count test-scripts
+says: The number of test scripts.
+run: ls tests | wc -l
+in: README.md: There are {} test scripts
+
+== suite listed
+run:
+    printf 'TestLargeFile\n'
+format: lines
+
+== skip TestLargeFile
+because: it needs a file larger than the disk of the build machine

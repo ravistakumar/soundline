@@ -1,0 +1,17 @@
+claim exits-one: E-CLAIM-FAILED
+claim tested-nothing: E-CLAIM-OUTPUT
+claim not-installed: E-CANNOT-RUN
+claim hangs: E-TIMEOUT
+claim notes-changed: E-READ-STALE
+claim never-stamped: E-READ-UNSTAMPED
+claim file-gone: E-READ-MISSING
+claim argument-gone: E-ARGUED-MISSING
+limit now-works: E-LIMIT-PASSED
+limit other-reason: E-LIMIT-REASON
+count stale-number: E-COUNT-MISMATCH
+count sentence-gone: E-COUNT-MISSING
+count not-a-number: E-COUNT-OUTPUT
+trusted CLAIMS: ok
+trusted gone.md: E-TRUSTED-MISSING
+limits-doc README.md#limits: E-LIMITS-DOC
+page GREEN.md: E-PAGE-STALE

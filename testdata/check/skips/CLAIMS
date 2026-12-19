@@ -1,0 +1,26 @@
+# Skips both ways: a skip whose test no suite skipped, an optional one, and skipped tests that no
+# skip names. A test that two suites skip needs one skip.
+format: 1
+
+== claim shell-runs
+says: The shell runs.
+level: tested
+run: true
+
+== suite unit
+run: printf 'TestDatabase\nTestNetwork\n'
+format: lines
+
+== suite slow
+run: printf 'TestDatabase\nTestHugeFile\n'
+format: lines
+
+== skip TestDatabase
+because: it needs a database that the build machine lacks
+
+== skip TestRemoved
+because: it needed a service that was shut down
+
+== skip TestGPU
+because: it runs only where a GPU is present
+optional: yes

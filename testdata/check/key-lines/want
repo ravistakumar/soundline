@@ -1,0 +1,4 @@
+claim shell-runs: ok @ CLAIMS:13
+trusted CLAIMS: ok @ CLAIMS:6
+trusted gone.md: E-TRUSTED-MISSING @ CLAIMS:6
+page GREEN.md: E-PAGE-STALE @ CLAIMS:5
