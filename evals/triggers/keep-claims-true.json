@@ -1,0 +1,22 @@
+[
+  {"query": "soundline check fails: FAIL limit tabs: the case passed [E-LIMIT-PASSED]. what now?", "should_trigger": true},
+  {"query": "CI says E-COUNT-MISMATCH: README.md says 12 but the command printed 13", "should_trigger": true},
+  {"query": "soundline: FAILED: 2 of 9 checks failed after my refactor. fix it", "should_trigger": true},
+  {"query": "I skipped a slow test and now soundline says E-SKIP-NO-ENTRY", "should_trigger": true},
+  {"query": "E-READ-STALE on the parser claim after I edited parse.go. can I just stamp it again?", "should_trigger": true},
+  {"query": "soundline check says the page is stale, E-PAGE-STALE", "should_trigger": true},
+  {"query": "I'm removing the --legacy flag and this repo has a CLAIMS file. what else has to change?", "should_trigger": true},
+  {"query": "soundline lint prints CLAIMS:14 ... [E-FILE-REASON] for my skip entry", "should_trigger": true},
+  {"query": "the tests-pass claim fails with E-CLAIM-OUTPUT even though go test passed", "should_trigger": true},
+  {"query": "before I open this pull request, make sure CLAIMS still matches what the code does", "should_trigger": true},
+  {"query": "write a CLAIMS file for this new repository", "should_trigger": false},
+  {"query": "add the soundline GitHub Action to ci.yml", "should_trigger": false},
+  {"query": "pytest fails with AssertionError in test_totals: expected 3, got 4", "should_trigger": false},
+  {"query": "my car insurance claim was denied. how do I appeal?", "should_trigger": false},
+  {"query": "go build fails with undefined: parseConfig in internal/app/run.go", "should_trigger": false},
+  {"query": "soundline check is green on my laptop but the GitHub Actions job fails with E-CANNOT-RUN: node not found", "should_trigger": false},
+  {"query": "add a note about the new --strict flag to CHANGELOG.md", "should_trigger": false},
+  {"query": "edit AGENTS.md so agents run make lint before every commit", "should_trigger": false},
+  {"query": "JWT validation fails: the exp claim is missing from the token", "should_trigger": false},
+  {"query": "mark the integration test as skipped in jest until the staging server is back", "should_trigger": false}
+]

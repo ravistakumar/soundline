@@ -1,0 +1,22 @@
+[
+  {"query": "run soundline check in GitHub Actions on every pull request", "should_trigger": true},
+  {"query": "add the soundline action to our CI, pinned to a commit SHA", "should_trigger": true},
+  {"query": "our repo has a CLAIMS file. make CI fail when a claim stops holding", "should_trigger": true},
+  {"query": "set up soundline in GitLab CI", "should_trigger": true},
+  {"query": "add a make claims target and call it from our Jenkins pipeline", "should_trigger": true},
+  {"query": "soundline check passes on my laptop but fails in CI with E-CANNOT-RUN for python3", "should_trigger": true},
+  {"query": "show the soundline results in the GitHub job summary", "should_trigger": true},
+  {"query": "our project is Python only, with no Go in CI. how do we use the soundline action?", "should_trigger": true},
+  {"query": "make the claims check required before anyone can merge", "should_trigger": true},
+  {"query": "add soundline to the CircleCI config", "should_trigger": true},
+  {"query": "write a CLAIMS file for this repo", "should_trigger": false},
+  {"query": "soundline says E-LIMIT-PASSED after my change on every machine. fix it", "should_trigger": false},
+  {"query": "set up a GitHub Actions workflow that runs npm test on every push", "should_trigger": false},
+  {"query": "upload the coverage report to codecov from CI", "should_trigger": false},
+  {"query": "pin every action in our workflows to a full commit SHA", "should_trigger": false},
+  {"query": "add a CI check that fails when CHANGELOG.md was not updated", "should_trigger": false},
+  {"query": "set up a pre-commit hook that runs gofmt", "should_trigger": false},
+  {"query": "submit my health insurance claim online", "should_trigger": false},
+  {"query": "update AGENTS.md to tell agents how to run the CI checks locally", "should_trigger": false},
+  {"query": "the release workflow fails at docker push with denied: requested access to the resource is denied", "should_trigger": false}
+]

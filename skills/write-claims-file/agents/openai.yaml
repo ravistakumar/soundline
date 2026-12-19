@@ -1,0 +1,6 @@
+interface:
+  display_name: "Write claims file"
+  short_description: "Draft and check a CLAIMS file"
+  default_prompt: "Write a CLAIMS file for this repository from what it really does, check it with soundline until green, and tell me level by level what is claimed."
+policy:
+  allow_implicit_invocation: true

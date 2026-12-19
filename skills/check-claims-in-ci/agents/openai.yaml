@@ -1,0 +1,6 @@
+interface:
+  display_name: "Check claims in CI"
+  short_description: "Run soundline check in CI"
+  default_prompt: "Add soundline check to this repository's CI, pinned to a full commit SHA, with the tools the CLAIMS commands need. Show me the change before anything is pushed."
+policy:
+  allow_implicit_invocation: true

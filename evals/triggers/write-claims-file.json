@@ -1,0 +1,22 @@
+[
+  {"query": "add a CLAIMS file to this repo so reviewers can see what the green build actually checks", "should_trigger": true},
+  {"query": "set up soundline for this Go module", "should_trigger": true},
+  {"query": "write down what this project claims and which test backs each claim, in soundline's format", "should_trigger": true},
+  {"query": "draft a CLAIMS file from our README and docs", "should_trigger": true},
+  {"query": "I want a GREEN.md that says what passing CI means for this library", "should_trigger": true},
+  {"query": "turn the Limitations section of the README into soundline limits with cases that fail today", "should_trigger": true},
+  {"query": "the README says we support 12 file formats. tie that number to the code so it cannot go stale", "should_trigger": true},
+  {"query": "soundline init wrote a CLAIMS file with one tests-pass claim. fill it in properly for this package", "should_trigger": true},
+  {"query": "which promises in our README are really tested and which are only assumed? write a claims file that says so level by level", "should_trigger": true},
+  {"query": "list every skipped test in this repo with a real reason, in a CLAIMS file that soundline can check", "should_trigger": true},
+  {"query": "soundline check fails with E-COUNT-MISMATCH after I added a test", "should_trigger": false},
+  {"query": "add soundline check to our GitHub Actions workflow", "should_trigger": false},
+  {"query": "help me file an insurance claim for my water-damaged laptop", "should_trigger": false},
+  {"query": "draft a reply to the patent infringement claim our company received", "should_trigger": false},
+  {"query": "update AGENTS.md with the commands for running our tests", "should_trigger": false},
+  {"query": "write the CHANGELOG entry for version 2.3.0", "should_trigger": false},
+  {"query": "generate a coverage report for the Python package and show the uncovered lines", "should_trigger": false},
+  {"query": "add JWT claims for the user's role to the login token", "should_trigger": false},
+  {"query": "write unit tests for the parser in src/parse.ts", "should_trigger": false},
+  {"query": "summarize what this repository does for a new contributor", "should_trigger": false}
+]

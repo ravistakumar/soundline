@@ -1,0 +1,6 @@
+interface:
+  display_name: "Keep claims true"
+  short_description: "Fix a failing soundline check"
+  default_prompt: "soundline check failed. Find out whether the code or the claim is wrong, fix that one, and ask me before you change a claim."
+policy:
+  allow_implicit_invocation: true
