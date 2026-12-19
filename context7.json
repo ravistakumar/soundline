@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "soundline",
+  "description": "A CLAIMS file and its checker: every claim's command passes, every stated limit still fails for its reason, every number in the docs equals what its command prints, and every skipped test has a reason. Then one page, GREEN.md, tells a reader what passing CI proves. Go command-line program, a GitHub Action and Agent Skills. Only soundline check runs commands.",
+  "folders": ["docs", "skills", "examples"],
+  "excludeFolders": ["testdata", "internal", "cmd"],
+  "rules": [
+    "Skills only, no binary: npx skills add ravistakumar/soundline. write-claims-file drafts a CLAIMS file, keep-claims-true handles a failing soundline check, check-claims-in-ci adds the check to CI.",
+    "Install the program with: go install github.com/ravistakumar/soundline/cmd/soundline@latest",
+    "soundline check exits 0 when every check held, 1 when a check failed, and 2 when CLAIMS has problems or the command line is wrong. --json prints one JSON object with a result per check.",
+    "Every error code, with what it means and what to do, is in docs/checks.md. The CLAIMS format is in docs/format.md.",
+    "Give each claim the level its evidence supports, never a higher one: proved, tested, read, argued or assumed. Stamp a read claim only after a person read the files.",
+    "When check fails, fix the code or the claim, never the check: do not weaken a command, delete a limit whose case still fails, add a skip without a real reason, or change a count without the change that moved it.",
+    "lint, page, list, stamp and init run no command; GREEN.md is written by soundline page and never edited by hand."
+  ]
+}

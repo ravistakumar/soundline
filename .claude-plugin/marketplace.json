@@ -1,0 +1,14 @@
+{
+  "name": "soundline",
+  "description": "soundline: check what a repository claims, and say what passing CI proves",
+  "owner": { "name": "Ravi Subedi" },
+  "plugins": [
+    {
+      "name": "soundline",
+      "source": "./",
+      "description": "Agent Skills to write a CLAIMS file, keep it true and check it in CI. Skills only, no hooks.",
+      "category": "developer-tools",
+      "tags": ["claims", "ci", "testing"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "soundline",
+  "version": "0.1.0",
+  "description": "Agent Skills to write a CLAIMS file, keep it true and check it in CI: every claim's command passes, every stated limit still fails for its reason, every number in the docs matches its command, and every skipped test has a reason. Skills only, no hooks; the soundline program is installed on its own.",
+  "author": { "name": "Ravi Subedi", "url": "https://github.com/ravistakumar" },
+  "homepage": "https://github.com/ravistakumar/soundline",
+  "repository": "https://github.com/ravistakumar/soundline",
+  "license": "Apache-2.0",
+  "keywords": ["claims-file", "ci", "test-evidence", "known-limits", "skipped-tests", "agent-skills"]
+}
