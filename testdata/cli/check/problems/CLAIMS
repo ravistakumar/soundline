@@ -1,0 +1,10 @@
+# A CLAIMS file with problems, for the command line's tests: nothing in it may run.
+format: 1
+
+== claim bad-level
+says: This claim has a level that does not exist.
+level: certain
+run: touch ran-anyway
+
+== claim
+says: This heading has no ID.

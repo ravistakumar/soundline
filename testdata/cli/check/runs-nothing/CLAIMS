@@ -1,0 +1,28 @@
+# Each command here would leave a file behind: lint, page, list, stamp, init and version
+# must leave none.
+format: 1
+page: GREEN.md
+
+== claim tested
+says: A tested claim.
+level: tested
+run: touch ran-claim
+
+== claim read
+says: A read claim.
+level: read
+files: notes.txt
+
+== limit case
+says: A limit.
+run: touch ran-limit; exit 1
+fails-with: never
+
+== count number
+says: A number.
+run: touch ran-count; echo 1
+in: notes.txt: {} note
+
+== suite suite
+run: touch ran-suite
+format: lines

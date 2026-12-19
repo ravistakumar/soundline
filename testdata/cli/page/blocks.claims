@@ -1,0 +1,30 @@
+# Texts given as blocks, for the golden test of the page: each of their lines shows, and no line
+# break reaches a table row or a list item.
+format: 1
+title: blocks
+
+== claim two-lines
+says: The proof prints two lines, one after the other.
+level: proved
+run: make proof
+passes-with:
+    proof complete
+    0 goals left
+
+== claim with-gap
+says: A block may hold a blank line, and a | or a ` in a line.
+level: tested
+run: ./report.sh
+passes-with: summary
+passes-with:
+    total | 3
+
+    end of `report`
+
+== limit refuses
+says: Inputs over 2 GiB are refused.
+run: ./wc --max 2G huge.txt
+fails-with:
+    too large:
+    the limit is 2 GiB
+exit: 3

@@ -1,0 +1,23 @@
+# No limits, no title and no page: links start at the folder of CLAIMS.
+format: 1
+timeout: 90s
+
+== claim builds
+says: The program builds.
+level: tested
+run: go build ./...
+
+== claim reasons
+says: Every refusal says what to do.
+level: argued
+argument: docs/design.md
+
+== count kinds
+says: The kinds of entry.
+run: grep -c '^- kind' docs/kinds.txt
+in: README.md: {} kinds of entry
+timeout: 10s
+
+== suite go
+run: go test -json ./...
+format: go-test-json

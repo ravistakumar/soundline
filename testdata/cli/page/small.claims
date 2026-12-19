@@ -1,0 +1,15 @@
+# A small CLAIMS file: one tested claim and one limit.
+format: 1
+title: wordcount
+page: GREEN.md
+
+== claim counts-spaces
+says: Words separated by spaces are counted.
+level: tested
+run: go test -run 'TestSpaces$' -v .
+passes-with: --- PASS: TestSpaces
+
+== limit tabs
+says: A tab does not separate words.
+run: go test -tags limits -run 'TestTabs$' .
+fails-with: tabs are not separators

@@ -1,0 +1,17 @@
+# Two checks here fail, for the command line's tests.
+format: 1
+
+== claim exits-1
+says: This claim's command fails.
+level: tested
+run: echo "it broke" >&2; exit 1
+
+== limit passes-now
+says: This limit's case passes, so the limit no longer holds.
+run: true
+fails-with: never printed
+
+== claim fine
+says: This claim holds.
+level: tested
+run: true

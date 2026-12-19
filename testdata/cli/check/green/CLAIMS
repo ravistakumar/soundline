@@ -1,0 +1,47 @@
+# Every check here holds, for the command line's tests. The test stamps the read claim and
+# writes the page in a copy of this folder before it runs check.
+format: 1
+title: widgets
+page: GREEN.md
+timeout: 30s
+trusted: CLAIMS widgets.sh
+limits-doc: README.md#limits
+
+== claim says-hello
+says: The tool says hello.
+level: tested
+run: sh widgets.sh hello
+passes-with: hello, world
+
+== claim quotes
+says: The script quotes every variable.
+level: read
+files: widgets.sh
+by: the test
+
+== claim why-shell
+says: A shell script is enough here.
+level: argued
+argument: README.md#why-a-shell-script
+
+== claim posix
+says: /bin/sh is a POSIX shell.
+level: assumed
+
+== limit no-tabs
+says: The tool does not read tabs.
+run: sh widgets.sh tabs
+fails-with: tabs are not read
+exit: 3
+
+== count widgets
+says: The widgets the tool knows.
+run: sh widgets.sh count
+in: README.md: knows {} widgets
+
+== suite tests
+run: printf 'test_printer\n'
+format: lines
+
+== skip test_printer
+because: It needs a printer, and the test machines have none.

@@ -1,0 +1,72 @@
+# Every kind and every level, for the golden test of the page.
+format: 1
+title: wordcount
+page: docs/GREEN.md
+trusted: CLAIMS wordcount_test.go scripts/check.sh
+limits-doc: README.md#limits
+
+== claim total
+says: `Count` never panics.
+level: proved
+run:
+    set -e
+    cd proof
+    make check
+passes-with: proof complete
+passes-with: 0 goals left
+note: The proof covers inputs up to 1 KiB.
+
+== claim counts-spaces
+says: Words separated by spaces are counted.
+level: tested
+run: go test -run 'TestSpaces$' -v . | tee out.txt
+passes-with: --- PASS: TestSpaces
+
+== claim no-alloc
+says: Counting allocates nothing per word.
+level: read
+files: wordcount.go internal
+by: the maintainer
+
+== claim unicode-words
+says: Words are split as Unicode says.
+level: argued
+argument: DESIGN.md#word-breaks
+
+== claim utf8
+says: Input is UTF-8.
+level: assumed
+
+== limit tabs
+says: A tab does not separate words.
+run: go test -tags limits -run 'TestTabs$' .
+fails-with: tabs are not separators
+
+== limit big-input
+says: Inputs over 2 GiB are refused.
+run: ./wc --max 2G huge.txt
+fails-with: too large
+fails-with: 2 GiB
+exit: 3
+note: Refusing is safer than reading it all into memory.
+
+== count tests
+says: The tests in the package.
+run: go test -list . . | grep -c '^Test'
+in: README.md: {} tests
+in: docs/about.md: has {} tests
+
+== suite go
+run: go test -json ./...
+format: go-test-json
+
+== suite py
+run: python3 tools/list_skips.py
+format: lines
+
+== skip TestLargeFile
+because: It needs a 1 GB text file, named by WORDCOUNT_LARGE.
+optional: yes
+
+== skip test_windows (tests.test_paths.PathTests)
+because: Windows paths are tested only on Windows.

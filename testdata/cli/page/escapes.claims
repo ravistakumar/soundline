@@ -1,0 +1,38 @@
+# Text that Markdown would read as markup, for the golden test of the page.
+format: 1
+title: C# & <friends>
+page: GREEN.md
+trusted: CLAIMS scripts/run_all.sh
+
+== claim markup
+says: Values like 2*3, a_b, _c_, [x](y), <b>, $HOME and ~/x show as written.
+level: tested
+run: printf '%s\n' "a|b" | grep -c '|'
+passes-with: 1
+
+== claim backticks
+says: `soundline lint` runs nothing, and a lone ` is shown.
+level: tested
+run: echo `date` >/dev/null && echo ``ok``
+note: A note with a | in it.
+
+== claim block
+says: A block command shows its first line
+level: tested
+run:
+    # a comment first
+    set -e
+    true
+
+== limit pipes
+says: A | in a limit is shown as written.
+run: sh -c 'echo "no | here" >&2; exit 4'
+fails-with: no | here
+exit: 4
+
+== suite names
+run: printf 'Test|Pipe\n'
+format: lines
+
+== skip Test|Pipe
+because: The name holds a | on purpose.

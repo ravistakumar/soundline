@@ -1,0 +1,6 @@
+# Only an assumed claim: nothing is checked, so check must not pass.
+format: 1
+
+== claim given
+says: The machine has a clock.
+level: assumed
