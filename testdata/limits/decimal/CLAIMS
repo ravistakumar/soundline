@@ -1,0 +1,12 @@
+# The case of soundline's limit whole-numbers: a count whose command prints a decimal is refused.
+format: 1
+
+== claim shell-runs
+says: The shell runs.
+level: tested
+run: true
+
+== count coverage
+says: The share of statements that the tests cover, in per cent.
+run: echo 83.4
+in: README.md: {}% of statements

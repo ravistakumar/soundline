@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="earlier" tests="2" skipped="1">
+    <testcase classname="earlier" name="passes"/>
+    <testcase classname="earlier" name="is skipped">
+      <skipped message="written by an earlier step, not by this run"/>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "claims": [
+    {"id": "shell-runs", "says": "The shell runs.", "level": "tested", "run": "true"}
+  ]
+}

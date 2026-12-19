@@ -1,0 +1,163 @@
+# What soundline claims about itself, and how each claim is checked. CI checks this file on
+# macOS and Linux; run it here with `make claims`. The format is in docs/format.md, and what each
+# check and error code means is in docs/checks.md. Commands that need soundline build it from this
+# checkout with `go run`, so they always check the code beside them.
+format: 1
+title: soundline
+page: GREEN.md
+trusted: CLAIMS cmd/soundline internal/cli internal/check internal/run internal/claims internal/suite internal/markdown internal/digest internal/page .github/workflows/ci.yml
+limits-doc: README.md#limits
+
+== claim standard-library-only
+says: soundline uses the Go standard library and no other module.
+level: tested
+run: test "$(go list -m all)" = github.com/ravistakumar/soundline && echo "the module graph holds soundline alone"
+passes-with: the module graph holds soundline alone
+
+== claim no-network
+says: The soundline program contains none of Go's network packages, so it opens no connection of its own.
+level: tested
+run:
+    deps=$(go list -deps ./cmd/soundline) || exit 1
+    if printf '%s\n' "$deps" | grep -E '^(net|net/.+|crypto/tls)$'; then exit 1; fi
+    echo "no network package in the soundline program"
+passes-with: no network package in the soundline program
+
+== claim last-line-agrees
+says: The last line of soundline check always agrees with its exit status.
+level: tested
+run: go test -run '^TestCheckLastLineAgrees$' -v ./internal/cli
+passes-with: --- PASS: TestCheckLastLineAgrees
+
+== claim limit-cannot-disappear
+says: A limit whose case passes fails the build, and so does a case that fails for another reason.
+level: tested
+run: go test -run '^TestLimitCannotDisappear$' -v ./internal/check
+passes-with: --- PASS: TestLimitCannotDisappear
+
+== claim empty-run-fails
+says: A suite in which no test passed or failed fails the build, and so does a report the run did not write.
+level: tested
+run: go test -run '^TestEmptyRunFails$' -v ./internal/check
+passes-with: --- PASS: TestEmptyRunFails
+
+== claim skips-both-ways
+says: A skipped test that no skip names fails the build, and so does a skip whose test ran.
+level: tested
+run: go test -run '^TestSkipsBothWays$' -v ./internal/check
+passes-with: --- PASS: TestSkipsBothWays
+
+== claim page-from-claims
+says: The page comes from CLAIMS alone, the same bytes on every machine.
+level: tested
+run: go test -run '^TestRenderIsTheSameInEveryFolder$' -v ./internal/page
+passes-with: --- PASS: TestRenderIsTheSameInEveryFolder
+
+== claim only-check-runs
+says: Only check runs the commands in a CLAIMS file; lint, page, list and stamp run none.
+level: tested
+run: go test -run '^TestRunsNothing$' -v ./internal/cli
+passes-with: --- PASS: TestRunsNothing
+
+== claim lint-refuses-fixtures
+says: lint refuses each malformed file in testdata/format/must-fail with the code and line it names.
+level: tested
+run: go test -run '^TestMustFailFiles$' -v ./internal/claims
+passes-with: --- PASS: TestMustFailFiles
+
+== claim codes-documented
+says: Every error code is described in docs/checks.md, and every code described there exists.
+level: tested
+run: go test -run '^TestCodesDocumented$' -v ./internal/check
+passes-with: --- PASS: TestCodesDocumented
+
+== claim example-go-module
+says: The Go example's CLAIMS checks green.
+level: tested
+run: go run ./cmd/soundline check --file examples/go-module/CLAIMS
+passes-with: soundline: ok: all
+
+== claim example-python-package
+says: The Python example's CLAIMS checks green.
+level: tested
+run: go run ./cmd/soundline check --file examples/python-package/CLAIMS
+passes-with: soundline: ok: all
+
+== claim example-node-package
+says: The Node.js example's CLAIMS checks green.
+level: tested
+run: go run ./cmd/soundline check --file examples/node-package/CLAIMS
+passes-with: soundline: ok: all
+
+== claim action-inputs
+says: The GitHub Action hands its inputs to its scripts only through environment variables, and leaves the job's PATH and Go as they were.
+level: argued
+argument: docs/action.md#what-it-does
+
+== limit whole-numbers
+says: A count must be a whole number: a decimal such as 83.4 is refused.
+run: go run ./cmd/soundline check --file testdata/limits/decimal/CLAIMS
+fails-with: E-COUNT-OUTPUT
+
+== limit no-yaml
+says: A CLAIMS file in YAML or JSON is not read.
+run:
+    go run ./cmd/soundline lint --file testdata/limits/other-formats/CLAIMS.yaml
+    yaml=$?
+    go run ./cmd/soundline lint --file testdata/limits/other-formats/CLAIMS.json
+    json=$?
+    if [ "$yaml" -ne 0 ] && [ "$json" -ne 0 ]; then exit 1; fi
+fails-with: E-FILE-KEY
+fails-with: E-FILE-LINE
+
+== limit no-globs
+says: A read claim names its files one by one: patterns such as *.go are not expanded.
+run: go run ./cmd/soundline check --file testdata/limits/glob/CLAIMS
+fails-with: E-READ-MISSING
+
+== limit report-from-this-run
+says: Skipped tests are read only from a run that soundline starts: a report left by an earlier step is refused.
+run:
+    dir=$(mktemp -d "${TMPDIR:-/tmp}/soundline-limit.XXXXXX") || exit 2
+    if [ ! -d "$dir" ]; then exit 2; fi
+    cp testdata/limits/old-report/CLAIMS testdata/limits/old-report/junit.xml "$dir"
+    touch -t 202001010000 "$dir/junit.xml"
+    go run ./cmd/soundline check --file "$dir/CLAIMS"
+    status=$?
+    rm -rf "$dir"
+    exit "$status"
+fails-with: E-SUITE-OUTPUT
+
+== count error-codes
+says: The error codes.
+run: cat internal/claims/codes.go internal/check/codes.go | grep -c '= "E-'
+in: README.md: soundline has {} error codes
+
+== count kinds
+says: The kinds of entry in a CLAIMS file.
+run: grep -c 'Kind = "' internal/claims/model.go
+in: README.md: {} kinds of entry
+
+== count levels
+says: The levels of evidence a claim can have.
+run: grep -c 'Level = "' internal/claims/model.go
+in: README.md: {} levels of evidence,
+
+== count examples
+says: The example repositories with a CLAIMS file.
+run: ls examples/*/CLAIMS | wc -l
+in: README.md: {} example repositories under
+
+== count skills
+says: The Agent Skills.
+run: ls skills/*/SKILL.md | wc -l
+in: README.md: {} Agent Skills
+
+== count test-functions
+says: The Go test functions in soundline.
+run: go test -list '.*' ./... | grep -c -E '^(Test|Fuzz|Example)'
+in: README.md: {} Go test functions
+
+== suite go
+run: go test -json ./...
+format: go-test-json

@@ -1,0 +1,14 @@
+# The case of soundline's limit report-from-this-run: a JUnit report that an earlier step left is
+# refused. soundline's own CLAIMS copies this folder to a temporary one and dates junit.xml back
+# to 2020 first, so the report is older than the run however recently it was checked out.
+format: 1
+
+== claim shell-runs
+says: The shell runs.
+level: tested
+run: true
+
+== suite earlier
+run: true
+format: junit-xml
+report: junit.xml

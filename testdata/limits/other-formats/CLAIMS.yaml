@@ -1,0 +1,7 @@
+# The case of soundline's limit no-yaml: the claims of a small project, written in YAML.
+format: 1
+claims:
+  - id: shell-runs
+    says: The shell runs.
+    level: tested
+    run: "true"

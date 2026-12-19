@@ -1,0 +1,8 @@
+# The case of soundline's limit no-globs: a pattern in files is taken as a file name.
+format: 1
+
+== claim notes-read
+says: A person read the notes.
+level: read
+files: *.txt
+digest: sha256:0000000000000000000000000000000000000000000000000000000000000000

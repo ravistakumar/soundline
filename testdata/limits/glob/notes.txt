@@ -1,0 +1,2 @@
+These notes stand in for the files that a person read. The pattern *.txt in CLAIMS would match
+this file if soundline expanded patterns; it does not.
