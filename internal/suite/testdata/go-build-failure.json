@@ -1,0 +1,6 @@
+{"ImportPath":"example.com/fixture/broken","Action":"build-output","Output":"# example.com/fixture/broken\n"}
+{"ImportPath":"example.com/fixture/broken","Action":"build-output","Output":"broken/broken.go:6:17: cannot use \"three\" (untyped string constant) as int value in variable declaration\n"}
+{"ImportPath":"example.com/fixture/broken","Action":"build-fail"}
+{"Time":"2026-12-19T14:37:45.253705Z","Action":"start","Package":"example.com/fixture/broken"}
+{"Time":"2026-12-19T14:37:45.253779Z","Action":"output","Package":"example.com/fixture/broken","Output":"FAIL\texample.com/fixture/broken [build failed]\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.253794Z","Action":"fail","Package":"example.com/fixture/broken","Elapsed":0,"FailedBuild":"example.com/fixture/broken"}

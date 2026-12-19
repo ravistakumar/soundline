@@ -1,0 +1,34 @@
+{"Time":"2026-12-19T14:37:45.095631Z","Action":"start","Package":"example.com/fixture/words"}
+{"Time":"2026-12-19T14:37:45.095932Z","Action":"start","Package":"example.com/fixture/notests"}
+{"Time":"2026-12-19T14:37:45.09596Z","Action":"output","Package":"example.com/fixture/notests","Output":"?   \texample.com/fixture/notests\t[no test files]\n"}
+{"Time":"2026-12-19T14:37:45.095992Z","Action":"skip","Package":"example.com/fixture/notests","Elapsed":0}
+{"Time":"2026-12-19T14:37:45.216324Z","Action":"run","Package":"example.com/fixture/words","Test":"TestPass"}
+{"Time":"2026-12-19T14:37:45.216409Z","Action":"output","Package":"example.com/fixture/words","Test":"TestPass","Output":"=== RUN   TestPass\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216426Z","Action":"output","Package":"example.com/fixture/words","Test":"TestPass","Output":"--- PASS: TestPass (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216433Z","Action":"pass","Package":"example.com/fixture/words","Test":"TestPass","Elapsed":0}
+{"Time":"2026-12-19T14:37:45.216439Z","Action":"run","Package":"example.com/fixture/words","Test":"TestFail"}
+{"Time":"2026-12-19T14:37:45.216443Z","Action":"output","Package":"example.com/fixture/words","Test":"TestFail","Output":"=== RUN   TestFail\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216447Z","Action":"output","Package":"example.com/fixture/words","Test":"TestFail","Output":"    words_test.go:15: Count = 1, want 2\n","OutputType":"error"}
+{"Time":"2026-12-19T14:37:45.216458Z","Action":"output","Package":"example.com/fixture/words","Test":"TestFail","Output":"--- FAIL: TestFail (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216462Z","Action":"fail","Package":"example.com/fixture/words","Test":"TestFail","Elapsed":0}
+{"Time":"2026-12-19T14:37:45.216465Z","Action":"run","Package":"example.com/fixture/words","Test":"TestSkip"}
+{"Time":"2026-12-19T14:37:45.216468Z","Action":"output","Package":"example.com/fixture/words","Test":"TestSkip","Output":"=== RUN   TestSkip\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216472Z","Action":"output","Package":"example.com/fixture/words","Test":"TestSkip","Output":"    words_test.go:21: needs a large text file\n"}
+{"Time":"2026-12-19T14:37:45.216475Z","Action":"output","Package":"example.com/fixture/words","Test":"TestSkip","Output":"--- SKIP: TestSkip (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216478Z","Action":"skip","Package":"example.com/fixture/words","Test":"TestSkip","Elapsed":0}
+{"Time":"2026-12-19T14:37:45.216481Z","Action":"run","Package":"example.com/fixture/words","Test":"TestTable"}
+{"Time":"2026-12-19T14:37:45.216484Z","Action":"output","Package":"example.com/fixture/words","Test":"TestTable","Output":"=== RUN   TestTable\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216487Z","Action":"run","Package":"example.com/fixture/words","Test":"TestTable/runs"}
+{"Time":"2026-12-19T14:37:45.21649Z","Action":"output","Package":"example.com/fixture/words","Test":"TestTable/runs","Output":"=== RUN   TestTable/runs\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216504Z","Action":"output","Package":"example.com/fixture/words","Test":"TestTable/runs","Output":"--- PASS: TestTable/runs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216511Z","Action":"pass","Package":"example.com/fixture/words","Test":"TestTable/runs","Elapsed":0}
+{"Time":"2026-12-19T14:37:45.216515Z","Action":"run","Package":"example.com/fixture/words","Test":"TestTable/skipped"}
+{"Time":"2026-12-19T14:37:45.216518Z","Action":"output","Package":"example.com/fixture/words","Test":"TestTable/skipped","Output":"=== RUN   TestTable/skipped\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216521Z","Action":"output","Package":"example.com/fixture/words","Test":"TestTable/skipped","Output":"    words_test.go:32: not on this system\n"}
+{"Time":"2026-12-19T14:37:45.216524Z","Action":"output","Package":"example.com/fixture/words","Test":"TestTable/skipped","Output":"--- SKIP: TestTable/skipped (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216527Z","Action":"skip","Package":"example.com/fixture/words","Test":"TestTable/skipped","Elapsed":0}
+{"Time":"2026-12-19T14:37:45.216546Z","Action":"output","Package":"example.com/fixture/words","Test":"TestTable","Output":"--- PASS: TestTable (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216549Z","Action":"pass","Package":"example.com/fixture/words","Test":"TestTable","Elapsed":0}
+{"Time":"2026-12-19T14:37:45.216552Z","Action":"output","Package":"example.com/fixture/words","Output":"FAIL\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216863Z","Action":"output","Package":"example.com/fixture/words","Output":"FAIL\texample.com/fixture/words\t0.121s\n","OutputType":"frame"}
+{"Time":"2026-12-19T14:37:45.216905Z","Action":"fail","Package":"example.com/fixture/words","Elapsed":0.121}

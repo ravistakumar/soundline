@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written, not captured from a run. It has the shape that pytest (junit_family xunit2)
+     and JUnit 5 (the XML report of Maven Surefire and the console launcher) write, under one
+     testsuites root, with a nested testsuite as some writers nest them. See README.md. -->
+<testsuites name="all" tests="9" failures="1" errors="1" skipped="4">
+  <testsuite name="pytest" errors="1" failures="1" skipped="2" tests="5" time="0.051" timestamp="2026-01-01T00:00:00.000000" hostname="localhost">
+    <testcase classname="tests.test_words" name="test_spaces" time="0.001" />
+    <testcase classname="tests.test_words" name="test_tabs" time="0.002">
+      <failure message="AssertionError: assert 1 == 2">def test_tabs():
+&gt;       assert count("one\ttwo") == 2
+E       AssertionError: assert 1 == 2
+
+tests/test_words.py:9: AssertionError</failure>
+    </testcase>
+    <testcase classname="tests.test_words" name="test_large_file" time="0.000">
+      <skipped type="pytest.skip" message="needs a 1 GB text file, named by WORDCOUNT_LARGE">tests/test_words.py:14: needs a 1 GB text file, named by WORDCOUNT_LARGE</skipped>
+    </testcase>
+    <testcase classname="tests.test_io" name="test_read[utf-8]" time="0.003">
+      <error message="failed on setup with &quot;FileNotFoundError: words.txt&quot;">FileNotFoundError: words.txt</error>
+    </testcase>
+    <testcase classname="tests.test_io" name="test_read_windows" time="0.000">
+      <skipped type="pytest.skip" message="only on Windows" />
+    </testcase>
+  </testsuite>
+  <testsuite name="com.example.WordsTest" tests="4" errors="0" skipped="2" failures="0" time="0.020">
+    <properties>
+      <property name="java.version" value="21" />
+    </properties>
+    <testsuite name="com.example.WordsTest$Tabs" tests="2" skipped="1">
+      <testcase name="countsSpaces()" classname="com.example.WordsTest$Tabs" time="0.010" />
+      <testcase name="readsLargeFile()" classname="com.example.WordsTest$Tabs" time="0">
+        <skipped message="needs a large file" />
+      </testcase>
+    </testsuite>
+    <testcase name="printsTags()" classname="com.example.WordsTest" time="0.001">
+      <system-out><![CDATA[A <skipped/> tag in captured output is text, not an element.]]></system-out>
+    </testcase>
+    <testcase name="standalone check" time="0">
+      <skipped/>
+    </testcase>
+    <system-out><![CDATA[log line]]></system-out>
+  </testsuite>
+</testsuites>
