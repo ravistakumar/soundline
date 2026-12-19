@@ -1,0 +1,156 @@
+
+Building soundline from this checkout
+
+wordcount is a small Go module with a CLAIMS file (examples/go-module). Its Count function
+counts words. Its CLAIMS file has three tested claims, a limit (a tab does not separate
+words), a count of the tests written in its README, a suite and a skipped test.
+
+Step 1: green, then a reviewer reads the code
+The example starts green.
+
+$ soundline check
+ok    claim counts-spaces: tested: exited 0, printed "--- PASS: TestSpaces"
+ok    claim counts-line-breaks: tested: exited 0, printed "--- PASS: TestLineBreaks"
+ok    claim counts-letters: tested: exited 0, printed "--- PASS: TestLetters"
+ok    limit tabs: still fails, with "tabs are not separators"
+ok    count tests: README.md says 4, as the command prints
+ok    suite go: 3 tests ran, 1 skipped
+ok    skip TestLargeFile: skipped (suite go)
+ok    trusted wordcount_test.go: exists
+ok    trusted limits_test.go: exists
+ok    page GREEN.md: current
+soundline: ok: all 10 checks held; 1 assumed claim is not checked
+(exit 0)
+
+A reviewer (a person, not the agent) reads wordcount.go and adds a read claim to CLAIMS.
+The example has none, because no person has read it in the repository.
+    == claim separators
+    says: Only the space, the line feed and the carriage return separate words.
+    level: read
+    files: wordcount.go
+    by: a reviewer
+Then the reviewer stamps it. A stamp is a person's word that they read the files,
+never an agent's: check fails when any of them changes.
+
+$ soundline stamp separators
+stamped separators: sha256:590db05626fd844cb867a65e7bbcede556f2a681879dd094e5a2d284f98dd405
+Stamp only after the files were read: check fails when any of them changes.
+(exit 0)
+CLAIMS changed, so the page that says what green means is written again.
+
+$ soundline page
+soundline: page: wrote GREEN.md
+(exit 0)
+
+$ soundline check
+ok    claim counts-spaces: tested: exited 0, printed "--- PASS: TestSpaces"
+ok    claim counts-line-breaks: tested: exited 0, printed "--- PASS: TestLineBreaks"
+ok    claim counts-letters: tested: exited 0, printed "--- PASS: TestLetters"
+ok    limit tabs: still fails, with "tabs are not separators"
+ok    count tests: README.md says 4, as the command prints
+ok    suite go: 3 tests ran, 1 skipped
+ok    claim separators: read: files unchanged since they were read
+ok    skip TestLargeFile: skipped (suite go)
+ok    trusted wordcount_test.go: exists
+ok    trusted limits_test.go: exists
+ok    page GREEN.md: current
+soundline: ok: all 11 checks held; 1 assumed claim is not checked
+(exit 0)
+
+Step 2: the agent makes tabs separate words
+A coding agent changes one line of wordcount.go:
+    before: case ' ', '\n', '\r':
+    after:  case ' ', '\t', '\n', '\r':
+One change, two failures.
+
+$ soundline check
+ok    claim counts-spaces: tested: exited 0, printed "--- PASS: TestSpaces"
+ok    claim counts-line-breaks: tested: exited 0, printed "--- PASS: TestLineBreaks"
+ok    claim counts-letters: tested: exited 0, printed "--- PASS: TestLetters"
+FAIL  limit tabs: the case passed: the limit no longer holds; make sure the change that made it pass is wanted, then delete the limit and its case [E-LIMIT-PASSED]
+ok    count tests: README.md says 4, as the command prints
+ok    suite go: 3 tests ran, 1 skipped
+FAIL  claim separators: the files changed since they were read; read them again, then run soundline stamp separators [E-READ-STALE]
+ok    skip TestLargeFile: skipped (suite go)
+ok    trusted wordcount_test.go: exists
+ok    trusted limits_test.go: exists
+ok    page GREEN.md: current
+soundline: FAILED: 2 of 11 checks failed; 1 assumed claim is not checked
+(exit 1)
+The limit's case passes now, so the limit no longer holds: delete the limit and its case.
+And wordcount.go is not the file the reviewer read, so the read claim is stale.
+
+Step 3: the agent adds tests
+The agent adds TestTabSeparators, and TestNoBreakSpace, which skips itself.
+
+$ soundline check
+ok    claim counts-spaces: tested: exited 0, printed "--- PASS: TestSpaces"
+ok    claim counts-line-breaks: tested: exited 0, printed "--- PASS: TestLineBreaks"
+ok    claim counts-letters: tested: exited 0, printed "--- PASS: TestLetters"
+FAIL  limit tabs: the case passed: the limit no longer holds; make sure the change that made it pass is wanted, then delete the limit and its case [E-LIMIT-PASSED]
+FAIL  count tests: README.md:30 says 4, but the command prints 6; if the command is right, write its number in the document; if not, fix the command [E-COUNT-MISMATCH]
+    README.md:30: says 4, but the command prints 6
+ok    suite go: 4 tests ran, 2 skipped
+FAIL  claim separators: the files changed since they were read; read them again, then run soundline stamp separators [E-READ-STALE]
+ok    skip TestLargeFile: skipped (suite go)
+FAIL  skip TestNoBreakSpace: skipped by suite go, but no skip names it; make it run, or add a skip that says why it cannot [E-SKIP-NO-ENTRY]
+    example.com/wordcount.TestNoBreakSpace
+ok    trusted wordcount_test.go: exists
+ok    trusted limits_test.go: exists
+ok    page GREEN.md: current
+soundline: FAILED: 4 of 12 checks failed; 1 assumed claim is not checked
+(exit 1)
+The README still says the package has 4 tests, and nothing in CLAIMS says why
+TestNoBreakSpace is skipped.
+
+Step 4: the fixes
+- The limit and its case are deleted: the tabs entry in CLAIMS, and limits_test.go,
+  which is taken out of trusted too.
+- The README's number is corrected: The package has 6 tests.
+- A skip with a real reason is added to CLAIMS:
+    == skip TestNoBreakSpace
+    because: The owner has not decided whether a no-break space separates words.
+- The reviewer reads wordcount.go again, corrects the claim's sentence, and stamps it.
+    says: Only the space, the tab, the line feed and the carriage return separate words.
+
+$ soundline stamp separators
+stamped separators: sha256:ce24ed73892d2b4a88cae1d1eb84d970f8e9e7f2bad7c9c4aebd640336e345a7
+Stamp only after the files were read: check fails when any of them changes.
+(exit 0)
+
+Step 5: green again
+
+$ soundline page
+soundline: page: wrote GREEN.md
+(exit 0)
+
+$ soundline check
+ok    claim counts-spaces: tested: exited 0, printed "--- PASS: TestSpaces"
+ok    claim counts-line-breaks: tested: exited 0, printed "--- PASS: TestLineBreaks"
+ok    claim counts-letters: tested: exited 0, printed "--- PASS: TestLetters"
+ok    count tests: README.md says 6, as the command prints
+ok    suite go: 4 tests ran, 2 skipped
+ok    claim separators: read: files unchanged since they were read
+ok    skip TestLargeFile: skipped (suite go)
+ok    skip TestNoBreakSpace: skipped (suite go)
+ok    trusted wordcount_test.go: exists
+ok    page GREEN.md: current
+soundline: ok: all 10 checks held; 1 assumed claim is not checked
+(exit 0)
+
+The first lines of the page:
+
+$ head -n 7 GREEN.md
+# What a green build means in wordcount
+
+<!-- Written by soundline page from CLAIMS. Do not edit: change CLAIMS, then run soundline page. -->
+
+When `soundline check` passes, every check on this page held on that run: 5 claims, of which 3 are
+checked by a command, 0 limits, 1 number in the documents and 2 skipped tests. Anything not on this
+page is not claimed. `soundline check` also fails when this page is out of date.
+
+What happened
+- One change by the agent broke two things a test run alone would not show: a limit that
+  no longer holds, and code that is no longer what a person read.
+- New tests made a number in the README wrong, and a skip with no reason failed the build.
+- Only a person's stamp brings a read claim back. GREEN.md says what green means here.
