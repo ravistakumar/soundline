@@ -1,0 +1,60 @@
+# What durations claims, and how each claim is checked. Run soundline check in this folder.
+# The format is described in docs/format.md in the soundline repository.
+format: 1
+title: durations
+page: GREEN.md
+trusted: test/parse.test.js
+limits-doc: README.md#limits
+
+# Each claim runs its tests with the spec reporter, which prints a check mark before a test that
+# passed. A name pattern that matches no test still exits 0, so each claim asks for its tests'
+# check-mark lines.
+== claim reads-units
+says: Each unit, d, h, m, s and ms, is read at its length in milliseconds.
+level: tested
+run: node --test --test-reporter=spec --test-name-pattern='^reads each unit$' test/parse.test.js
+passes-with: ✔ reads each unit
+
+== claim adds-parts
+says: A duration of several parts, such as 1h30m, is the sum of its parts.
+level: tested
+run: node --test --test-reporter=spec --test-name-pattern='^adds up the parts$' test/parse.test.js
+passes-with: ✔ adds up the parts
+
+== claim refuses
+says: Text that is not a duration, or is too long to count exactly, throws a RangeError; a value that is not a string throws a TypeError.
+level: tested
+run: node --test --test-reporter=spec --test-name-pattern='^refuses' test/parse.test.js
+passes-with: ✔ refuses text that is not a duration
+passes-with: ✔ refuses a duration too long to count exactly
+passes-with: ✔ refuses what is not a string
+
+== limit no-fractions
+says: A fraction such as 1.5h is refused: write 1h30m.
+run: node --input-type=module -e 'import { parse } from "./index.js"; parse("1.5h");'
+fails-with: RangeError: fractions are not supported
+
+== limit no-negative
+says: A negative duration such as -5m is refused.
+run: node --input-type=module -e 'import { parse } from "./index.js"; parse("-5m");'
+fails-with: RangeError: a duration cannot be negative
+
+# String() matters: where FORCE_COLOR is set, console.log colours a number, even into a pipe, and
+# a count's command must print the bare number.
+== count units
+says: The units that parse reads.
+run: node --input-type=module -e 'import { UNITS } from "./index.js"; console.log(String(Object.keys(UNITS).length));'
+in: README.md: It knows {} units
+
+# node --test does not make the report's folder, so the suite makes it first. A block is one shell
+# script: its lines run in order, and its exit status is that of the last line.
+== suite node
+run:
+    mkdir -p build
+    node --test --test-reporter=junit --test-reporter-destination=build/junit.xml
+format: junit-xml
+report: build/junit.xml
+note: node --test runs every test file under test/ and writes a JUnit report, from which soundline reads the skipped tests.
+
+== skip agrees with Temporal.Duration
+because: It compares parse with Temporal.Duration, which Node 22 has only behind an experimental flag; remove its test.skip once the example needs a Node with Temporal.

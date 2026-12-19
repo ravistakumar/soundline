@@ -1,0 +1,4 @@
+# go test -c writes the test binary here, and -coverprofile a profile. The commands in CLAIMS
+# write nothing in this folder.
+/wordcount.test
+*.out

@@ -1,0 +1,3 @@
+# Python writes bytecode here when PYTHONDONTWRITEBYTECODE is not set. The commands in CLAIMS set
+# it; a plain python3 -m unittest does not.
+__pycache__/

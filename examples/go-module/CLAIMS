@@ -1,0 +1,50 @@
+# What wordcount claims, and how each claim is checked. Run soundline check in this folder.
+# The format is described in docs/format.md in the soundline repository.
+format: 1
+title: wordcount
+page: GREEN.md
+timeout: 2m
+trusted: wordcount_test.go limits_test.go
+
+# go test -run with a pattern that matches no test passes without running one, so each claim asks
+# for its test's --- PASS: line.
+== claim counts-spaces
+says: Words separated by spaces are counted.
+level: tested
+run: go test -run 'TestSpaces$' -v .
+passes-with: --- PASS: TestSpaces
+
+== claim counts-line-breaks
+says: Words separated by line breaks are counted, whether a line ends with LF or with CRLF.
+level: tested
+run: go test -run 'TestLineBreaks$' -v .
+passes-with: --- PASS: TestLineBreaks
+
+== claim counts-letters
+says: Letters outside ASCII, such as é or 日, are part of words.
+level: tested
+run: go test -run 'TestLetters$' -v .
+passes-with: --- PASS: TestLetters
+
+== claim utf8-input
+says: The text given to Count is UTF-8.
+level: assumed
+note: Count does not check the encoding. In UTF-16, for one, a space is two bytes, and the counts can be wrong.
+
+== limit tabs
+says: A tab does not separate words.
+run: go test -tags limits -run 'TestTabs$' .
+fails-with: tabs are not separators
+
+== count tests
+says: The package's tests, not counting the limit's case.
+run: go test -list . . | grep -c '^Test'
+in: README.md: The package has {} tests
+
+== suite go
+run: go test -json .
+format: go-test-json
+
+== skip TestLargeFile
+because: It needs a large text file, which this repository does not keep; set WORDCOUNT_LARGE to the path of one to run it.
+optional: yes

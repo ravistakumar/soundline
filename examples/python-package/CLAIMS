@@ -1,0 +1,71 @@
+# What unitconv claims, and how each claim is checked. Run soundline check in this folder.
+# The format is described in docs/format.md in the soundline repository.
+#
+# Every command sets PYTHONDONTWRITEBYTECODE=1, so that Python leaves no __pycache__ folder here.
+# The tests and the limit's case also set NO_COLOR=1. Where FORCE_COLOR is set, newer Pythons
+# colour their output even when it goes to a pipe (tracebacks from 3.13, unittest's results from
+# 3.14), and the colour codes would split the text that passes-with and fails-with look for.
+format: 1
+title: unitconv
+page: GREEN.md
+trusted: tests/test_convert.py tests/test_cli.py tools/list_skips.py
+
+# Each claim runs the tests that show it, named one by one, and asks for "... ok", which
+# unittest -v prints after a test that passed. A named test that is deleted or renamed makes
+# unittest exit 1, so the claim fails; a skipped one fails the skip check, since no skip names it.
+== claim lengths
+says: Lengths convert between metric and imperial units: an inch is 25.4 mm and a mile is 1.609344 km.
+level: tested
+run: PYTHONDONTWRITEBYTECODE=1 NO_COLOR=1 python3 -m unittest -v tests.test_convert.LengthTests.test_inch_is_25_4_mm tests.test_convert.LengthTests.test_mile_is_1_609344_km
+passes-with: ... ok
+
+== claim masses
+says: Masses convert between metric and imperial units: a pound is 0.45359237 kg and 16 ounces.
+level: tested
+run: PYTHONDONTWRITEBYTECODE=1 NO_COLOR=1 python3 -m unittest -v tests.test_convert.MassTests.test_pound_is_0_45359237_kg tests.test_convert.MassTests.test_pound_is_16_ounces
+passes-with: ... ok
+
+== claim rounded-once
+says: A result is the float nearest the exact answer: 3 ft is 0.9144 m, where multiplying floats gives 0.9144000000000001.
+level: tested
+run: PYTHONDONTWRITEBYTECODE=1 NO_COLOR=1 python3 -m unittest -v tests.test_convert.RoundingTests.test_rounded_once
+passes-with: ... ok
+
+== claim no-mixing
+says: A length is never converted to a mass, nor a mass to a length: convert raises ValueError.
+level: tested
+run: PYTHONDONTWRITEBYTECODE=1 NO_COLOR=1 python3 -m unittest -v tests.test_convert.RefusalTests.test_length_to_mass tests.test_convert.RefusalTests.test_mass_to_length
+passes-with: ... ok
+
+== claim command-line
+says: python3 -m unitconv 3 ft m prints 0.9144 m.
+level: tested
+run: PYTHONDONTWRITEBYTECODE=1 NO_COLOR=1 python3 -m unittest -v tests.test_cli.CommandLineTests.test_converts
+passes-with: ... ok
+
+== claim exact-factors
+says: Every factor in the unit table is exact by definition, so a result's only error is its final rounding to a float.
+level: argued
+argument: DESIGN.md#where-the-factors-come-from
+
+== limit no-temperatures
+says: Temperatures are not converted.
+run: PYTHONDONTWRITEBYTECODE=1 NO_COLOR=1 python3 -c 'import unitconv; unitconv.convert(20, "degC", "degF")'
+fails-with: ValueError: temperatures are not supported
+exit: 1
+note: A temperature scale needs an offset as well as a factor, and unitconv only multiplies.
+
+== count units
+says: The units in unitconv's table.
+run: PYTHONDONTWRITEBYTECODE=1 python3 -c 'import unitconv; print(len(unitconv.UNITS))'
+in: README.md: unitconv knows {} units
+in: DESIGN.md: The table has {} units
+
+== suite unittest
+run: PYTHONDONTWRITEBYTECODE=1 python3 tools/list_skips.py
+format: lines
+timeout: 2m
+note: tools/list_skips.py runs every test and prints the id of each skipped one. It exits 1 when a test fails or when none ran.
+
+== skip tests.test_cli.CommandLineTests.test_py_launcher
+because: It runs the py launcher, which Python installs only on Windows; it runs when the tests run on Windows.
