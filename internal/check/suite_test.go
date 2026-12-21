@@ -218,11 +218,17 @@ func TestReportWrittenByAnotherSuite(t *testing.T) {
 		wantResult(t, rep.Results[1], CodeSuiteOutput, "reports/junit.xml was not written by this run")
 	}
 
-	// A suite that writes the report again wrote it, though the path is the same.
+	// A suite that writes the report again wrote it, though the path is the same. The first check's
+	// report is removed, because the first suite would copy the same bytes over the same file, and
+	// where modification times are coarse that looks like a file the run left as it was.
+	if err := os.RemoveAll(filepath.Join(dir, "reports")); err != nil {
+		t.Fatal(err)
+	}
 	rep = check(t, newFile(dir,
 		junitReport("first", "mkdir -p reports && cp report.xml reports/junit.xml", "reports/junit.xml"),
-		// The second report differs in size, so that a file system that reuses the inode and keeps
-		// coarse modification times cannot make it look like the file that was there before.
+		// The second report differs in size from the first suite's, which it replaces, so that a file
+		// system that reuses the inode and keeps coarse modification times cannot make the two look
+		// like one file.
 		junitReport("second", "rm reports/junit.xml && { cat report.xml; echo; } > reports/junit.xml", "reports/junit.xml"),
 		skip("reads a large file"), skip("no class"),
 	))
