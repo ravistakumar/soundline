@@ -32,15 +32,16 @@ soundline itself is one Go binary, standard library only:
 
 ```sh
 go install github.com/ravistakumar/soundline/cmd/soundline@latest
-soundline init     # a first CLAIMS file: the tests pass; it prints the next step, page
+soundline init     # a first CLAIMS file, with one claim: that the tests pass
 soundline page     # GREEN.md, written from CLAIMS
 soundline check    # every check; exit 0 only when all of them held
 ```
 
 > Status: v0.1, not released yet. The format, the checks, the page and the command line work and
-> are tested on macOS; CI runs them on macOS and Linux, and has not run yet. The GitHub Action runs
-> only in soundline's own CI, as `uses: ./`, and has not been used from another repository. The
-> skills' trigger tests have not been run. See [Measured](#measured).
+> are tested on macOS. Nothing was run on Linux by hand: CI is set up to run the same checks on
+> macOS and Linux, and the badge above shows its latest result. The GitHub Action has not been used
+> from another repository, and the skills' trigger tests have not been run with a real agent. See
+> [Measured](#measured).
 
 ## Why
 
@@ -132,6 +133,24 @@ If the change was meant, delete the limit and its case, then run `soundline page
 code. Either way, the page and the code agree again. The format is in
 [docs/format.md](docs/format.md), on one page.
 
+## Demo
+
+`make demo` tells a short story with the Go example, in a temporary folder, in under a minute: a
+green check; a coding agent's change that makes the limit's case pass, a count go stale and a test
+skip without a reason; a read claim, stamped after a person read its file, going stale when that
+file changes; then the fixes, and green again. It needs Go and bash, and changes nothing outside
+that folder:
+
+```sh
+git clone https://github.com/ravistakumar/soundline
+cd soundline
+make demo
+```
+
+See [examples/demo](examples/demo/README.md) and the whole
+[transcript](examples/demo/transcript.txt). `make demo-check` fails when the output differs from
+the transcript by one byte, and CI is set up to run it on macOS and Linux.
+
 ## What check checks, and the page
 
 `soundline check` runs the commands one at a time, in file order, with `/bin/sh -c` in the folder
@@ -212,7 +231,7 @@ To take one skill, add `--skill write-claims-file` to `npx skills add`, or give 
 the name instead of `--all`. Codex, Copilot, OpenCode, Antigravity and other agents read skills from
 `.agents/skills/`; Claude Code reads `.claude/skills/`. Any agent that reads `SKILL.md` folders
 takes the folders under [skills/](skills/) as they are. None of these ways has been run against
-this repository yet: it is not published.
+this repository yet: each line is the form its tool documents.
 
 ### The program
 
@@ -223,7 +242,9 @@ go install github.com/ravistakumar/soundline/cmd/soundline@latest
 soundline version
 ```
 
-Before the first release it prints a pseudo-version such as `soundline v0.0.0-<date>-<commit>`.
+`go install` puts the program in `$(go env GOPATH)/bin`, or in `$GOBIN` when that is set; that
+folder must be on your `PATH`. Before the first release, `soundline version` prints a
+pseudo-version such as `soundline v0.0.0-<date>-<commit>`.
 From a clone, `make build` writes `bin/soundline`. Release archives with `SHA256SUMS` will come
 with the first release ([docs/releasing.md](docs/releasing.md)); the macOS binaries in them are
 not signed.
@@ -236,7 +257,7 @@ tools, such as Go, Node.js or Python.
 The repository is also a Claude Code plugin and an Agent Plugins package. A plugin carries the
 skills only: no hook, and not the program. Install the plugin or the loose skills, not both, or
 every skill is loaded twice. None of these lines has been run: each is the form its tool
-documents, and the repository is not published yet.
+documents.
 
 | Agent | Install line | Source |
 | --- | --- | --- |
@@ -251,15 +272,20 @@ documents, and the repository is not published yet.
 - `soundline check` prints one line per check as soon as it is known: `ok    KIND ID: MESSAGE`, or
   `FAIL  KIND ID: MESSAGE [CODE]` with the last lines of the command's output indented below it. The
   last line, `soundline: ok: ...` or `soundline: FAILED: ...`, always agrees with the exit status.
-- `--json` prints one JSON object and nothing else: `file`, `ok`, `partial` (true with `--only`),
-  the numbers `checks`, `failed` and `assumed`, one entry in `results` per check with its `kind`,
-  `id`, `status`, `code`, `message`, `detail`, `where` (`FILE:LINE`) and `duration_ms`, and the
-  file's `problems`, each with its `line`, `code` and `message`. Every key is always present; empty
-  lists are `[]`.
+- `check --json` prints one JSON object and nothing else: `file`, `ok`, `partial` (true with
+  `--only`), the numbers `checks`, `failed` and `assumed`, one entry in `results` per check with
+  its `kind`, `id`, `status` (`ok` or `failed`), `code`, `message`, `detail`, `where`
+  (`FILE:LINE`) and `duration_ms`, and the file's `problems`, each with its `line`, `code` and
+  `message`. Every key is always present; empty lists are `[]`.
 - `--only ID,ID` runs only those entries, and the last line says so. `--summary FILE` also appends
   a short Markdown report to FILE.
-- `soundline lint` checks the file and runs nothing. `soundline list --json` lists the entries.
-  `soundline page --check` exits 1 when the page is stale.
+- `soundline lint` checks the file and runs nothing. `lint --json` prints one JSON object: `file`,
+  `ok`, the file's `problems`, and how many `claims`, `limits`, `counts`, `suites` and `skips` it
+  holds.
+- `soundline list --json` prints the entries as one JSON array, each entry with its `kind`, `id`,
+  `line` and its keys from the file. When `CLAIMS` has problems, it prints them as text on stderr
+  and no JSON, and exits 2: run `lint --json` for the problems.
+- `soundline page --check` exits 1 when the page is stale.
 - Every code, such as `E-LIMIT-PASSED` or `E-COUNT-MISMATCH`, is in [docs/checks.md](docs/checks.md)
   with what it means and what to do.
 - `lint`, `page`, `list`, `stamp`, `init` and `version` run no command, and soundline itself opens
@@ -267,12 +293,12 @@ documents, and the repository is not published yet.
 
 | Command | Exit 0 | Exit 1 | Exit 2 |
 | --- | --- | --- | --- |
-| `check` | every check held | a check failed | `CLAIMS` has problems (each printed with its line; nothing was run), check was interrupted (`E-INTERRUPTED`), the `--summary` file could not be written, or the command line is wrong |
+| `check` | every check held | a check failed, no check ran, or `--only` names an unknown ID | `CLAIMS` has problems or cannot be read (each problem is printed with its line; nothing was run), check was interrupted (`E-INTERRUPTED`), the `--summary` file could not be written, or the command line is wrong |
 | `lint` | no problems | problems, or the file cannot be read | the command line is wrong |
-| `page` | the page was written; with `--check`, it is current | with `--check`: the page is stale or missing | `CLAIMS` has problems, or the command line is wrong |
-| `list` | the entries were listed | | `CLAIMS` has problems, or the command line is wrong |
-| `stamp ID...` | the claims were stamped | a file is missing | `CLAIMS` has problems, the command line is wrong, or an ID is unknown or not a read claim |
-| `init` | `CLAIMS` was written | | the file exists, or the command line is wrong |
+| `page` | the page was written; with `--check`, it is current | with `--check`: the page is stale or missing | `CLAIMS` has problems or cannot be read; the page is a symbolic link, is in a folder outside the folder of `CLAIMS`, or could not be written; or the command line is wrong |
+| `list` | the entries were listed | | `CLAIMS` has problems or cannot be read, or the command line is wrong |
+| `stamp ID...` | the claims were stamped | a file is missing | `CLAIMS` has problems or could not be written, the command line is wrong, or an ID is unknown or not a read claim |
+| `init` | `CLAIMS` was written | | the file exists or could not be written, or the command line is wrong |
 
 `version` and `help` exit 0. An unknown command or flag exits 2 with one line on stderr.
 
@@ -295,7 +321,7 @@ Each says what it needs and checks it first, and says what to do by hand when th
 missing. No skill installs a program, saves settings or pushes without the user's yes, and none
 stamps a read claim unless the user says that a person read the files. Whether an agent picks a
 skill on its own depends on the agent; the skills' trigger tests ([evals/](evals/README.md)) have
-not been run yet.
+not been run with a real agent yet.
 
 ## The GitHub Action
 
@@ -315,8 +341,8 @@ the job every tool the commands in `CLAIMS` need. [docs/action.md](docs/action.m
 workflows for a repository with Go and for one without, the inputs, and what to do about pull
 requests from forks.
 
-The Action is not published yet. Until the repository is public and has a release, it runs only in
-soundline's own CI, as `uses: ./`.
+There is no release yet, so there is no release commit to pin. The Action has not been used from
+another repository; soundline's own CI is set up to run it from its own checkout, as `uses: ./`.
 
 ## Examples
 
@@ -334,31 +360,37 @@ Each example is a small, real project with its own `README.md`, code, tests, `CL
   tested with `node:test`. Claims at the level `tested`; limits, which `limits-doc` ties to the
   list in its README; a count; a `junit-xml` suite with a report file; and a skip.
 
-`make demo` tells a short story with the Go example, in a temporary folder: a green check; a coding
-agent's change that makes the limit's case pass, a count go stale and a test skip without a reason;
-a read claim, stamped after a person read its file, going stale when that file changes; then the
-fixes, and green again. Its output is in
-[examples/demo/transcript.txt](examples/demo/transcript.txt), and CI fails when the output differs.
+The [demo](#demo) runs on a copy of the Go example.
 
 ## Measured
 
-What was run for v0.1, and what was not. Every number below is one of the counts in soundline's
-own [CLAIMS](CLAIMS), so `soundline check` fails if it goes out of date.
+What was run for v0.1, and what was not. The counts below (error codes, kinds of entry, levels,
+test functions, examples and skills) are tied to commands in soundline's own [CLAIMS](CLAIMS), so
+`soundline check` fails if one goes out of date. The versions and the date are those of the runs
+made by hand.
 
 - soundline has 34 error codes, every one described in [docs/checks.md](docs/checks.md). A `CLAIMS`
   file has 5 kinds of entry and a claim has one of 5 levels of evidence, as
   [docs/format.md](docs/format.md) describes.
 - The tests: 203 Go test functions, with fixtures for every malformed-file error, run with `-race`.
   A fuzz test of the parser ran for 30 seconds without a failure.
-- Run on macOS (Apple silicon) with Go 1.27.0: `make check`, the end-to-end script
-  [scripts/e2e.sh](scripts/e2e.sh) under sh, bash 3.2 and dash, and `make demo-check`.
+- Run by hand on 2026-12-21, on macOS 27.2.1 (Apple silicon) with Go 1.27.0 and again with Go
+  1.26.5: `make check`, the tests with `-race`, the end-to-end script
+  [scripts/e2e.sh](scripts/e2e.sh) under sh, bash 3.2 and dash, `make demo-check`, the link check,
+  and the cross build for Linux and macOS.
 - 3 example repositories under [examples/](examples/), in Go, Python and Node.js, each check green;
-  the Python one with Python 3.9 and 3.14, the Node.js one with Node.js 22.
+  the Python one with Python 3.9, 3.11 and 3.14, the Node.js one with Node.js 22.
 - 3 Agent Skills under [skills/](skills/), whose example output was copied from real runs.
+- The steps of the GitHub Action, run by hand on macOS under sh and dash, with the variables a
+  runner sets: on soundline's own `CLAIMS`, and on the Go example as a repository of its own.
 
-Not run yet: anything on Linux, which CI covers once the repository is published; Go 1.25, the
-oldest version `go.mod` allows, which CI's `oldest-go` job covers; the GitHub Action from another
-repository; the skills' trigger tests in [evals/](evals/README.md); the plugin install lines.
+Left to CI, whose badge at the top of this page shows the latest result: everything on Linux; Go
+1.25, the oldest version `go.mod` allows (the `oldest-go` job); the Action on a GitHub runner, as
+`uses: ./`; and `govulncheck`.
+
+Not run anywhere yet: the Action from another repository; the skills' trigger tests with a real
+agent ([evals/](evals/README.md) says what was run in their place); the install lines for the
+skills and the plugins; and the tests as root, where two of them skip themselves.
 
 ## What soundline never does
 
@@ -374,8 +406,9 @@ repository; the skills' trigger tests in [evals/](evals/README.md); the plugin i
    claim demands proof that the right test ran (a claim without them passes on exit 0 alone); and a
    JUnit report not written by this run is refused.
 4. **It never accepts a skip without a reason, or a reason without a skip.** A skipped test that no
-   skip names fails; a skip whose test ran fails unless it is optional; and a reason must be a
-   reason.
+   skip names fails; a skip whose test ran fails unless it is optional; and lint refuses a reason
+   of fewer than three words, such as "flaky" or "TODO", and a few stock phrases, such as "does
+   not work". It cannot judge a longer text: the page prints every reason, so that a reader can.
 5. **The page never depends on the machine.** `soundline page` reads `CLAIMS` and nothing else, and
    runs nothing: the same `CLAIMS` gives the same bytes everywhere, with no date, version, absolute
    path, user name or folder name in it.
@@ -385,9 +418,9 @@ repository; the skills' trigger tests in [evals/](evals/README.md); the plugin i
    file) and the file named by `--summary`. soundline itself opens no network connection.
 7. **It never depends on anything outside Go's standard library.**
 
-Each promise is backed by a test or a check in CI. soundline's own [CLAIMS](CLAIMS) holds the
-claims that check them on every push, and [GREEN.md](GREEN.md), written from it, lists each claim
-with the command that checks it.
+Each promise is backed by a test, or by a claim in soundline's own [CLAIMS](CLAIMS), which
+`make check` checks here and CI is set up to check on every push to `main` and every pull request.
+[GREEN.md](GREEN.md), written from it, lists each claim with the command that checks it.
 
 ## Documentation
 
@@ -395,8 +428,11 @@ with the command that checks it.
 - [docs/checks.md](docs/checks.md): every check and every error code, with what to do
 - [docs/action.md](docs/action.md): the GitHub Action
 - [docs/releasing.md](docs/releasing.md): how a release is made
+- [examples/demo](examples/demo/README.md): the demo, its transcript, and how both are kept true
 - [CLAIMS](CLAIMS) and [GREEN.md](GREEN.md): what soundline claims about itself, and what its green
   build means
+- [CONTRIBUTING.md](CONTRIBUTING.md#finding-your-way-around): the packages, and where each part of
+  the program lives
 
 ## Contributing
 

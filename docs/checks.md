@@ -67,7 +67,7 @@ Last come the checks of the file itself:
 `check` exits 0 when every check held, 1 when any failed, and 2 when the file has an error, the
 command line is wrong, check was stopped before every check ran (E-INTERRUPTED, below), or the
 summary named by `--summary` could not be written. A run in which no check ran, such as a file
-whose claims are all assumed, is not green.
+whose claims are all assumed, is not green: it exits 1.
 
 ### Running commands
 
@@ -111,7 +111,8 @@ heading of a limit without an item. A stale page points to the first line where 
 against the suites that ran: a skip whose test no suite that ran skipped gives no result, optional
 or not, as a suite that did not run may skip it. `trusted`, `limits-doc` and `page` are not checked. The last
 line says that only some entries were checked. When an ID is not that of a claim, limit, count or
-suite, `check` runs nothing and fails with E-UNKNOWN-ID; `soundline list` prints the IDs.
+suite, `check` runs nothing, reports one failed check with E-UNKNOWN-ID, and exits 1;
+`soundline list` prints the IDs.
 
 ### Stopping check
 
@@ -146,7 +147,7 @@ A code is never renamed, and never reused for another failure.
 | --- | --- | --- |
 | `E-CLAIM-FAILED` | A claim's command exited with a status other than 0, or was stopped by a signal: the claim does not hold. | Read the end of the output under the result, and fix what broke. If the claim is no longer true, change what the file claims: say less, or make it a limit. Never weaken the command. |
 | `E-CLAIM-OUTPUT` | A claim's command exited 0, but its output lacks a `passes-with` text, so it may have tested nothing. | Make the command run what the claim says: a test filter that matches no test, or a script that skips its work, shows up here. Keep the `passes-with` text. |
-| `E-LIMIT-PASSED` | A limit's case exited 0: the limit no longer holds. | Make sure the change that made the case pass is wanted. If it is, delete the limit and its case in the same change, and say what works now. If it is not, undo that change. |
+| `E-LIMIT-PASSED` | A limit's case exited 0: the limit no longer holds. | First run the case by hand and make sure it still tests the limit: a case that runs nothing, such as a test filter that matches no test, exits 0 too, and then it is the case that needs the fix, not the limit. When it does test the limit, make sure the change that made it pass is wanted. If it is, delete the limit and its case in the same change, and say what works now. If it is not, undo that change. |
 | `E-LIMIT-REASON` | A limit's case failed for another reason than the one it names: its output lacks a `fails-with` text, it exited with another status than `exit` (by default 1 to 125), or a signal stopped it. | Find out from the output why the case fails now, and fix the case so that it shows the limit again. When the limit itself changed, change `says`, `fails-with` or `exit` to tell what fails now. |
 | `E-COUNT-MISMATCH` | A number in a document differs from the number the count's command prints. | When the command is right, write its number in the document. When it is wrong, fix the command. |
 | `E-COUNT-MISSING` | An `in` text does not occur in its document, or the document does not exist. | Restore the sentence, or correct the `in` text to the sentence as it is written now, with `{}` where the number stands. |

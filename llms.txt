@@ -4,9 +4,9 @@
 
 Skills only, no binary: `npx skills add ravistakumar/soundline` puts the Agent Skills in `.agents/skills/` (and links them into `.claude/skills/`); `-g` puts them in the home folder. write-claims-file drafts a CLAIMS file from what a repository really does; keep-claims-true decides, when check fails, whether the code or the claim is wrong; check-claims-in-ci adds the check to CI. Each says what it needs and what to do by hand without the program.
 
-Program: `go install github.com/ravistakumar/soundline/cmd/soundline@latest`. `soundline init` writes a first CLAIMS file; `soundline page` writes GREEN.md; `soundline check` exits 0 when every check held, 1 when a check failed, and 2 when CLAIMS has problems (then nothing is run) or the command line is wrong. `--json` prints one JSON object. `lint`, `page`, `list`, `stamp` and `init` run no command.
+Program: `go install github.com/ravistakumar/soundline/cmd/soundline@latest`. `soundline init` writes a first CLAIMS file; `soundline page` writes GREEN.md; `soundline check` exits 0 when every check held, 1 when a check failed or none ran, and 2 when CLAIMS has problems (then nothing is run) or the command line is wrong. `--json` prints one JSON object. `lint`, `page`, `list`, `stamp`, `init` and `version` run no command.
 
-Not released yet: the repository, the program and the GitHub Action are not published.
+Not released yet: there is no version tag, so `@latest` installs the newest commit, and the GitHub Action has no release commit to pin. The Action has not been used from another repository.
 
 ## Docs
 

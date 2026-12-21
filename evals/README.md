@@ -25,15 +25,25 @@ three descriptions divide the work between them.
 
 ## Status
 
-Not run yet. No result in this repository comes from these files. The queries were written with
-the skills, by the same author, so they share the skills' blind spots; queries taken from real
-agent sessions would test the descriptions better.
+Not run yet as described below: no agent has been given these queries in sessions of its own, so
+nothing here shows that an agent loads a skill by itself.
+
+One weaker run was made on 2026-12-21. A language model was given only the three skills' names
+and descriptions and the 60 queries, in a shuffled order and without their labels, and was asked
+which skill it would load for each query, or none. That was done three times, each with another
+order. In each of the three, every `true` query got the skill of its file and no `false` query
+did: 20 of 20 for each skill. This shows that the three descriptions tell these 60 queries apart,
+and no more than that: the model saw all the queries at once, had no work to do and no other tool
+or skill to choose, and judged descriptions that the queries were written for.
+
+The queries were written with the skills, by the same author, so they share the skills' blind
+spots; queries taken from real agent sessions would test the descriptions better.
 
 ## How to run them
 
 1. In an empty project, install the three skills and nothing else from soundline in the agent
-   under test, for example with `npx skills add ravistakumar/soundline` once the repository is
-   published. Note whether the `soundline` program is on PATH, and say so with the results.
+   under test, for example with `npx skills add ravistakumar/soundline`. Note whether the
+   `soundline` program is on PATH, and say so with the results.
 2. For each query, start a new session, send the query as the first message, and record whether
    the agent loaded the skill that the file is named after. End the session there: the eval is
    about the choice of skill, not about the work.

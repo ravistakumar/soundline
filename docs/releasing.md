@@ -78,7 +78,10 @@ If the trial fails, fix it and try `-rc.2`. Never reuse a pre-release tag once i
    Keep `## [Unreleased]`, empty, for what comes next. The draft's notes are everything between
    `## [0.1.0] ...` and the next `## ` heading, published as written, so read the section as a
    stranger would. In the same commit, set the version in the plugin manifests and the skills
-   (see [Where the version comes from](#where-the-version-comes-from)) if it has changed.
+   (see [Where the version comes from](#where-the-version-comes-from)) if it has changed. For the
+   first release, also change the lines that say there is no release yet, in `README.md`,
+   `SECURITY.md`, `AGENTS.md`, `CHANGELOG.md`, `docs/action.md`, `docs/releasing.md` and
+   `llms.txt`. The skills need no such change: they find out whether there is a release.
 3. **Get that commit onto `main`.** If `main` is protected, through a pull request:
 
    ```sh

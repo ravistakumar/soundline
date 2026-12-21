@@ -32,11 +32,11 @@ binary, standard library only, for macOS and Linux.
 - **`soundline lint`, `list`, `stamp`, `init`, `version` and `help`.** None of them runs a command.
 - **Error codes** that never change their meaning, each listed with its remedy in `docs/checks.md`.
 - **A GitHub Action** (`action.yml`) that builds soundline with the job's Go and runs `check`,
-  with a report in the job summary. It is not published yet.
+  with a report in the job summary. It has not been used from another repository yet.
 - **Examples** in `examples/go-module`, `examples/python-package` and `examples/node-package`, each a
   small project with its own `CLAIMS` and `GREEN.md`, checked in CI.
 - **Agent Skills:** `write-claims-file`, `keep-claims-true` and `check-claims-in-ci`. Their trigger
-  tests have not been run.
+  tests have not been run with a real agent.
 - **soundline's own `CLAIMS` and `GREEN.md`**, checked by `make check` and in CI, with its limits
   tied to the list in the README.
 - **CI** on macOS and Linux running `make check`, `scripts/e2e.sh`, the demo, the link check and the

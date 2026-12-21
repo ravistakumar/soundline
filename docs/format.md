@@ -127,9 +127,10 @@ Something that does not work, or is not claimed, with a case that shows it.
 | `exit` | The exit status the case must end with, from 1 to 255 but not 126 or 127, which mean the command could not run. Optional; by default any status from 1 to 125. |
 
 `check` fails a limit whose case exits 0: the limit no longer holds, so delete the limit and its
-case. It also fails a limit whose case fails for another reason: its output lacks a `fails-with`
-text, it ends with another status than `exit`, it could not run (status 126 or 127), or it was
-stopped by a signal or by its timeout.
+case, but first make sure that the case still runs what it should (a test filter that matches no
+test exits 0 too). It also fails a limit whose case fails for another reason: its output lacks a
+`fails-with` text, it ends with another status than `exit`, it could not run (status 126 or 127),
+or it was stopped by a signal or by its timeout.
 
 ### count
 
@@ -163,7 +164,8 @@ A test run that `check` reads to find the skipped tests.
 - `lines` reads one skipped test's name per line of standard output. Blank lines are ignored.
 
 With `go-test-json` and `junit-xml`, a suite in which no test passed or failed fails: a run that
-tested nothing is not green.
+tested nothing is not green. A suite whose results record a failed test, or a Go package that
+failed, fails too, even when its command exits 0.
 
 ### skip
 
@@ -171,7 +173,7 @@ A skipped test, and why it is skipped. A file with a skip needs at least one sui
 
 | Key | Meaning |
 | --- | --- |
-| `because` | Why the test cannot run, in three words or more. Required; a word must hold a letter or a digit. "flaky", "TODO" and "known issue" are not reasons. |
+| `because` | Why the test cannot run, in three words or more. Required; a word must hold a letter or a digit. "flaky", "TODO" and "known issue" are not reasons. Lint can refuse a text that is too short or is one of a few stock phrases, and cannot judge whether a longer text is a real reason; the page prints every reason, so a reader can. |
 | `optional` | `yes` when the test is skipped only on some systems or runs. Optional; default `no`. |
 
 `check` fails when a suite skips a test that no skip names. It also fails when no suite skipped
@@ -208,7 +210,7 @@ output is matched as the command printed it, colour codes included. Some tools c
 output even when it goes to a pipe, if `FORCE_COLOR` is set; when a command's text may be
 coloured, set `NO_COLOR=1` in the command, or print the text in a way that is never coloured.
 
-`soundline check` exits 0 when every check holds, 1 when any check fails, and 2 when the file has
-an error, the command line is wrong, check was stopped before every check ran, or the summary
-could not be written. Its last line always agrees with its exit status.
+`soundline check` exits 0 when every check holds, 1 when any check fails or none ran, and 2 when
+the file has an error, the command line is wrong, check was stopped before every check ran, or the
+summary could not be written. Its last line always agrees with its exit status.
 [checks.md](checks.md) lists every check and every error code.

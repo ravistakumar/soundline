@@ -4,11 +4,9 @@ The Action runs `soundline check` on a repository's `CLAIMS` file in a GitHub Ac
 the result to the job summary. It is defined in [action.yml](../action.yml), at the root of this
 repository.
 
-> Not published yet. The repository is not public and has no release, so
-> `uses: ravistakumar/soundline@...` does not work yet. Until then the Action runs only in
-> soundline's own CI, from its own checkout, as `uses: ./`
-> ([.github/workflows/ci.yml](../.github/workflows/ci.yml)). The workflows below are written for
-> the day it is published.
+> There is no release yet, so there is no release commit to pin in the workflows below. The Action
+> has not been used from another repository. soundline's own CI is set up to run it from its own
+> checkout, as `uses: ./` ([.github/workflows/ci.yml](../.github/workflows/ci.yml)).
 
 ## What it does
 
@@ -16,12 +14,12 @@ repository.
    `actions/setup-go` before it.
 2. It builds soundline from its own checkout, at the commit you pinned, into a folder under
    `RUNNER_TEMP`. The build runs with `GOTOOLCHAIN=auto`, so a Go older than the one soundline's
-   `go.mod` names fetches that Go for this build; with `GOFLAGS`, `GOWORK`, `GOOS` and `GOARCH`
-   set empty in its environment, so that those variables, if your job sets them for its own code,
-   do not change it (settings saved with `go env -w` still apply); and with CGO off, so no C
-   compiler is needed. It prints the Go version and the soundline version. The Action's own files
-   come without git history, so that version reads `soundline dev`: the commit SHA you pinned is
-   the version that runs.
+   `go.mod` names fetches that Go for this build; with `GOFLAGS`, `GOOS` and `GOARCH` set empty
+   and `GOWORK` set to `off` in its environment, so that those variables, if your job sets them for
+   its own code, do not change it (settings saved with `go env -w` still apply); and with CGO off,
+   so no C compiler is needed. It prints the Go version and the soundline version. The Action's own
+   files come without git history, so that version reads `soundline dev`: the commit SHA you pinned
+   is the version that runs.
 3. In `working-directory`, it runs `soundline check --file FILE`, adding
    `--summary "$GITHUB_STEP_SUMMARY"` when `summary` is `true`, and then the flags in `args`. The
    step fails when check exits 1 (a check failed) or 2 (`CLAIMS` has problems and nothing was run,
@@ -52,6 +50,8 @@ input can change what a script does. It runs on Linux and macOS runners; Windows
   from `.git/config`, and `permissions: contents: read`.
 
 ## A workflow for a Go repository
+
+Save it as `.github/workflows/claims.yml`:
 
 ```yaml
 name: Claims
@@ -86,7 +86,8 @@ timeout (10 minutes unless the file sets another); `timeout-minutes` bounds the 
 ## A workflow for a repository without Go
 
 Here a Node.js package; for a Python project, use `actions/setup-python` and its install step
-instead of the Node.js ones.
+instead of the Node.js ones. Save it as `.github/workflows/claims.yml`. `npm ci` needs a lock file:
+leave that step out when the package has no dependencies.
 
 ```yaml
 name: Claims
@@ -127,6 +128,9 @@ With the `CLAIMS` file in a subfolder, say `packages/app`, add:
         with:
           working-directory: packages/app
 ```
+
+The earlier steps must point at that folder too: set `working-directory: packages/app` on the
+install step, or `go-version-file: packages/app/go.mod` on `actions/setup-go`.
 
 ## Pin the Action to a commit
 
@@ -171,8 +175,11 @@ go install github.com/ravistakumar/soundline/cmd/soundline@VERSION   # into $(go
 soundline check
 ```
 
-`soundline check` exits 0 when every check held, 1 when one failed, and 2 when `CLAIMS` has problems
-or the command line is wrong, so any CI system can go by its exit status. `--summary FILE` appends
-the same short Markdown report as the job summary to a file of your choice. The
-[check-claims-in-ci](../skills/check-claims-in-ci/SKILL.md) skill walks an agent through either
+`VERSION` is a release's tag, such as `v0.1.0`. Until there is a release, `latest` installs the
+newest commit.
+
+`soundline check` exits 0 when every check held, 1 when one failed or none ran, and 2 when `CLAIMS`
+has problems or the command line is wrong, so any CI system can go by its exit status.
+`--summary FILE` appends the same short Markdown report as the job summary to a file of your choice.
+The [check-claims-in-ci](../skills/check-claims-in-ci/SKILL.md) skill walks an agent through either
 way.

@@ -47,11 +47,12 @@ version reaches the output, so it is the same on every run and every system.
 ## How the transcript and the image are kept true
 
 - `make demo-check` runs the demo and fails, with a diff, when its output differs from
-  [transcript.txt](transcript.txt) by one byte. CI runs it on Linux and macOS.
+  [transcript.txt](transcript.txt) by one byte. CI is set up to run it on Linux and macOS.
 - `python3 scripts/demo-gif.py` draws [docs/demo.gif](../../docs/demo.gif) from the transcript
   alone. Before it writes the image, it checks that every row of every frame is part of a line of
   the transcript, and stops if one is not, so the image cannot show what the program never
-  printed.
+  printed. The script needs Python 3 and Pillow (`pip install Pillow`; the image was made with
+  Pillow 11.3.0).
 
 When the demo changes on purpose:
 
