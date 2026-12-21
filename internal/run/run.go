@@ -70,7 +70,8 @@ type Result struct {
 	Interrupted bool
 	// StartErr says why the shell could not be started; nil when it started.
 	StartErr error
-	// Duration is how long the script ran.
+	// Duration is how long Run took: for a script stopped at its timeout, never less than the
+	// timeout.
 	Duration time.Duration
 }
 
@@ -99,6 +100,9 @@ func Run(ctx context.Context, c Command) Result {
 	if ctx.Err() != nil {
 		return Result{Exit: -1, Interrupted: true, Found: make([]bool, len(c.Find))}
 	}
+	// The clock starts before the timeout's, so that the Duration of a script that was stopped at
+	// its timeout is never shorter than the timeout.
+	start := time.Now()
 	runCtx, cancel := ctx, context.CancelFunc(func() {})
 	if c.Timeout > 0 {
 		runCtx, cancel = context.WithTimeoutCause(ctx, c.Timeout, errTimedOut)
@@ -122,7 +126,6 @@ func Run(ctx context.Context, c Command) Result {
 		res.Exit, res.StartErr = -1, err
 		return res
 	}
-	start := time.Now()
 	if err := cmd.Start(); err != nil {
 		p.closeAll()
 		res := out.result()
