@@ -10,6 +10,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/ravistakumar/soundline/internal/claims"
+	"github.com/ravistakumar/soundline/internal/run"
 )
 
 // TestResultOrder checks the order of Report.Results: every entry that is not a skip, in file
@@ -151,10 +152,14 @@ func TestInterruptedCheckIsNotGreen(t *testing.T) {
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	time.AfterFunc(300*time.Millisecond, cancel)
+	// The first claim must finish before the interrupt, and a loaded machine can stall a new shell
+	// for some hundred milliseconds, so the interrupt comes after a whole second.
+	const interruptAfter = time.Second
 	start := time.Now()
+	time.AfterFunc(interruptAfter, cancel)
 	rep := Run(ctx, f, Options{})
-	if took := time.Since(start); took > 2*time.Second {
+	// A command that SIGTERM did not stop at once would take at least run.WaitDelay longer.
+	if took := time.Since(start); took >= interruptAfter+run.WaitDelay {
 		t.Errorf("check took %v after it was interrupted", took)
 	}
 	wantLines(t, rep, "claim first: ok", "claim slow: E-INTERRUPTED")

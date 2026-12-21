@@ -183,7 +183,9 @@ func TestFailedSuiteGivesNoSkipResults(t *testing.T) {
 		{"a report that is a folder", junitReport("s", "mkdir -p junit.xml; echo writing", "junit.xml"), 0,
 			CodeSuiteOutput, "could not read the report junit.xml", "writing"},
 		{"not found", suiteOf("s", "soundline-test-no-such-command", claims.FormatLines), 0, CodeCannotRun, "127", "not found"},
-		{"timeout", suiteOf("s", "echo TestA; sleep 30", claims.FormatLines), 300 * time.Millisecond, CodeTimeout, "300ms", "TestA"},
+		// A whole second, because the shell must print its line first, and a loaded machine can stall
+		// a new shell for some hundred milliseconds.
+		{"timeout", suiteOf("s", "echo TestA; sleep 30", claims.FormatLines), time.Second, CodeTimeout, "its timeout of 1s and", "TestA"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

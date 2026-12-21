@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/ravistakumar/soundline/internal/digest"
+	"github.com/ravistakumar/soundline/internal/run"
 )
 
 func TestClaimThatExitsZero(t *testing.T) {
@@ -73,15 +74,18 @@ func TestClaimThatCannotRun(t *testing.T) {
 	}
 }
 
+// The timeout here and in the next test is a whole second because the shell must print its line or
+// set its trap first, and a loaded machine can stall a new shell for some hundred milliseconds.
 func TestClaimThatTimesOut(t *testing.T) {
 	e := tested("works", "echo started; sleep 30")
-	e.Timeout = 300 * time.Millisecond
+	e.Timeout = time.Second
 	start := time.Now()
 	r := only(t, check(t, newFile(t.TempDir(), e)))
-	if took := time.Since(start); took > 2*time.Second {
+	// A command that SIGTERM did not stop at once would take at least run.WaitDelay longer.
+	if took := time.Since(start); took >= e.Timeout+run.WaitDelay {
 		t.Errorf("check took %v", took)
 	}
-	wantResult(t, r, CodeTimeout, "300ms")
+	wantResult(t, r, CodeTimeout, "its timeout of 1s and")
 	if r.Detail != "started" {
 		t.Errorf("detail %q, want the output before the timeout", r.Detail)
 	}
@@ -90,9 +94,9 @@ func TestClaimThatTimesOut(t *testing.T) {
 // A command that traps SIGTERM and exits 0 once its timeout ends fails with E-TIMEOUT, not ok.
 func TestClaimThatExitsZeroAfterItsTimeout(t *testing.T) {
 	e := tested("works", "trap 'echo stopping; exit 0' TERM; sleep 30 & wait")
-	e.Timeout = 300 * time.Millisecond
+	e.Timeout = time.Second
 	r := only(t, check(t, newFile(t.TempDir(), e)))
-	wantResult(t, r, CodeTimeout, "300ms")
+	wantResult(t, r, CodeTimeout, "its timeout of 1s and")
 	if r.Detail != "stopping" {
 		t.Errorf("detail %q, want the output", r.Detail)
 	}
