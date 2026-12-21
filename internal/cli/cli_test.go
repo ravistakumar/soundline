@@ -147,6 +147,17 @@ func TestHelp(t *testing.T) {
 			t.Errorf("%v differs from help: %+v", args, again)
 		}
 	}
+	// What the help says of exit status 2 is what the commands do with a CLAIMS that cannot be read.
+	const status2 = "Exit status 2 means that a command could not do its work: for example, the command line is wrong, a file could not be written, check was interrupted, or CLAIMS has problems or cannot be read. Only lint exits 1 when CLAIMS has problems or cannot be read."
+	if !strings.Contains(strings.Join(strings.Fields(r.stdout), " "), status2) {
+		t.Errorf("help lacks %q:\n%s", status2, r.stdout)
+	}
+	missing := filepath.Join(t.TempDir(), "CLAIMS")
+	for name, want := range map[string]int{"lint": 1, "check": 2, "page": 2, "list": 2} {
+		if r := run(t, name, "--file", missing); r.code != want {
+			t.Errorf("%s --file on a missing file: exit %d, want %d", name, r.code, want)
+		}
+	}
 	check := run(t, "help", "check")
 	for _, want := range []string{"soundline check [--file PATH] [--only ID,...] [--json] [--summary PATH]\n", "--file PATH", "--only ID,...", "--json", "--summary PATH"} {
 		if !strings.Contains(check.stdout, want) {

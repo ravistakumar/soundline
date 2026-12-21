@@ -19,9 +19,13 @@ import (
 
 // Exit statuses. Each command's comment says which of them it uses.
 const (
-	exitOK     = 0
-	exitFailed = 1 // a check failed; lint found problems; the page is stale; a file to stamp is missing
-	exitUsage  = 2 // the command line is wrong, CLAIMS has problems, or a file could not be read or written
+	exitOK = 0
+	// A check failed; lint found problems or could not read CLAIMS; the page is stale; a file to
+	// stamp is missing.
+	exitFailed = 1
+	// The command line is wrong; for every command but lint, CLAIMS has problems or cannot be read;
+	// another file could not be read or written; check was stopped.
+	exitUsage = 2
 )
 
 // defaultFile is the CLAIMS file the commands read when --file is not given.
@@ -113,7 +117,7 @@ func writeHelp(w io.Writer) {
 	for _, c := range commands {
 		fmt.Fprintf(w, "  %s\n%s\n", strings.TrimSpace("soundline "+c.name+" "+c.usage), wrap(c.about, "      "))
 	}
-	fmt.Fprint(w, "\n"+wrap("--file defaults to CLAIMS in the current folder. Flags may come before or after operands. Only check runs the commands in CLAIMS. Exit status 2 means that the command line is wrong, that a file could not be read or written, or, for every command but lint, that CLAIMS has problems.", "")+"\n")
+	fmt.Fprint(w, "\n"+wrap("--file defaults to CLAIMS in the current folder. Flags may come before or after operands. Only check runs the commands in CLAIMS. Exit status 2 means that a command could not do its work: for example, the command line is wrong, a file could not be written, check was interrupted, or CLAIMS has problems or cannot be read. Only lint exits 1 when CLAIMS has problems or cannot be read.", "")+"\n")
 	fmt.Fprint(w, "\nThe format: https://github.com/ravistakumar/soundline/blob/main/docs/format.md\n")
 }
 
