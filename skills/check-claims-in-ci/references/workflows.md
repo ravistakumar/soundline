@@ -4,9 +4,11 @@ Open this at step 5 or 6 of the skill. Each file below is whole: copy it, then c
 comments name. Words in capitals are placeholders: `COMMIT_SHA` is the full 40-character commit
 SHA of a soundline release, and `VERSION` its version, such as `v0.1.0`.
 
-The soundline repository and its Action are not published yet. Until they are, no
-`ravistakumar/soundline@COMMIT_SHA` line and no `go install github.com/ravistakumar/soundline/...`
-command below can fetch anything, and a job that uses one fails at that step.
+Step 4 of the skill finds both. When soundline has no release yet, say so and leave them for the
+user to fill in: a job that still holds a placeholder fails at that step.
+
+Save a GitHub Actions workflow from this page as `.github/workflows/claims.yml`, the name that step
+9 of the skill uses.
 
 The pins for `actions/checkout`, `actions/setup-go` and `actions/setup-node` are the ones
 soundline's own CI uses. When the repository's other workflows pin newer releases, use those.

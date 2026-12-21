@@ -66,13 +66,13 @@ The limits test is not in `go test -list . .` and not in the suite, since both r
 
 | For | Command | Copy into CLAIMS |
 | --- | --- | --- |
-| a claim | `python3 -m unittest -v tests.test_units.TestDistance.test_km_to_miles` | `passes-with: test_km_to_miles (tests.test_units.TestDistance` |
+| a claim | `python3 -m unittest -v tests.test_units.TestDistance.test_km_to_miles` | `passes-with: test_km_to_miles (tests.test_units.TestDistance` and `passes-with: ... ok` |
 | a limit | `python3 -c 'from units import to_kelvin; to_kelvin(1, "F")'` | `fails-with: ValueError: unsupported unit: F` |
 | a suite | `python3 tools/list_skips.py`, below | `format: lines` |
 
 Put `PYTHONDONTWRITEBYTECODE=1` in front of each command, so that it leaves no `__pycache__`
 folders in the repository. The verbose line names the test differently in Python 3.9 and 3.11, so
-copy only the part that both print:
+copy only the part that both print, and `... ok` as a second `passes-with`:
 
 ```text
 test_km_to_miles (tests.test_units.TestDistance) ... ok
@@ -80,6 +80,18 @@ test_km_to_miles (tests.test_units.TestDistance) ... ok
 
 ```text
 test_km_to_miles (tests.test_units.TestDistance.test_km_to_miles) ... ok
+```
+
+The first text names the test but does not say that it passed: a skipped test prints a line that
+names it too, and the command still exits 0. With one test in the command, the two texts together
+mean that this test passed. The same test, skipped, on Python 3.9 and then 3.11:
+
+```text
+test_km_to_miles (tests.test_units.TestDistance) ... skipped 'needs the km table'
+```
+
+```text
+test_km_to_miles (tests.test_units.TestDistance.test_km_to_miles) ... skipped 'needs the km table'
 ```
 
 A `-k` pattern that matches nothing printed this and exited 0, on both versions:

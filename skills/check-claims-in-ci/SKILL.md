@@ -2,7 +2,7 @@
 name: check-claims-in-ci
 description: Adds soundline check to a repository's CI, so that every push and pull request checks the CLAIMS file - the soundline GitHub Action pinned to a full commit SHA, with actions/setup-go before it when the job has no Go, and every tool the CLAIMS commands need; or a make target and a plain step for GitLab CI, CircleCI, Jenkins and others. It shows the change and pushes nothing without the user's yes. Use when someone asks to run soundline or the claims check in CI, to add the soundline Action to a workflow, to make a pull request fail when a claim stops holding, or why check passes locally but fails in CI. Skip it for writing the CLAIMS file (use write-claims-file), for a check that fails everywhere (use keep-claims-true), and for CI work that has nothing to do with soundline.
 license: Apache-2.0
-compatibility: Needs a CLAIMS file that checks green, and a CI system that runs shell steps; the Action needs GitHub Actions and Go in the job (actions/setup-go). The soundline program on this machine lets you try the check before you push. The soundline repository and its Action are not published yet, so the references to them work only once they are.
+compatibility: Needs a CLAIMS file that checks green, and a CI system that runs shell steps; the Action needs GitHub Actions and Go in the job (actions/setup-go). The soundline program on this machine lets you try the check before you push. The Action is pinned to a release's commit; the skill says so when soundline has no release yet.
 metadata:
   project: soundline
   version: "0.1.0"
@@ -15,16 +15,16 @@ a limit's case passes, a number in the docs goes stale, a test is skipped withou
 GREEN.md is out of date. On GitHub the soundline Action builds soundline with the job's Go and
 runs check; on any other CI, a make target and a plain step do the same.
 
-The soundline repository and its Action are not published yet. Until they are, the
-`uses: ravistakumar/soundline@COMMIT_SHA` line and the
-`go install github.com/ravistakumar/soundline/...` command below fetch nothing, and a CI job that
-uses them fails at that step. Tell the user so before you add either, and keep the change for when
-they are published if the user wants that.
+The `uses: ravistakumar/soundline@COMMIT_SHA` line and the
+`go install github.com/ravistakumar/soundline/cmd/soundline@VERSION` command below each name a
+release of soundline. Step 4 finds out whether there is one. When there is none yet, tell the user
+so before you add either, and leave `COMMIT_SHA` and `VERSION` for them to fill in: a CI job that
+still holds a placeholder fails at that step.
 
 `references/workflows.md`, next to this file, has whole files to copy: GitHub Actions for a Go
 repository and for one without Go, on Linux and macOS, GitLab CI, and a make target. The lines of
 soundline output on this page are from real runs of soundline on its Go example module; the CI
-steps themselves have not run, since nothing is published yet.
+steps and files themselves have not been run as they stand here.
 
 ## What this skill needs
 
@@ -38,8 +38,8 @@ steps themselves have not run, since nothing is published yet.
   When check fails, fix that first with the keep-claims-true skill: CI cannot make a red file
   green. When there is no CLAIMS file, write one with the write-claims-file skill. When
   `command -v soundline` prints nothing, install the program only with the user's yes. It needs
-  Go 1.25 or later: `go install github.com/ravistakumar/soundline/cmd/soundline@latest` once the
-  repository is published, or `go install ./cmd/soundline` in a copy of the soundline source.
+  Go 1.25 or later: `go install github.com/ravistakumar/soundline/cmd/soundline@latest`, or
+  `go install ./cmd/soundline` in a copy of the soundline source.
   Without it, tell the user that the first CI run will be the first real check.
 - Read the CLAIMS file before you put it in CI: check runs its commands, as make runs a Makefile,
   in every job that runs it.
@@ -80,9 +80,11 @@ steps themselves have not run, since nothing is published yet.
    repository cannot be read. Each line is a SHA and a tag. When a tag has a second line ending
    `^{}`, use that line's SHA, which is the commit's. Write it as
    `uses: ravistakumar/soundline@COMMIT_SHA # VERSION`, with the version in the comment for
-   people. Until the repository is published, this fails: say so, and leave `COMMIT_SHA` for the
-   user to fill in.
-5. On GitHub, add the Action after the steps that set up the tools:
+   people. When the command prints no tag, soundline has no release yet; when it fails, you could
+   not find out. Either way, say so, and leave `COMMIT_SHA` (and `VERSION`, here and in step 6) for
+   the user to fill in.
+5. On GitHub, add the Action after the steps that set up the tools. When the check gets a workflow
+   of its own, save it as `.github/workflows/claims.yml`, the name that step 9 uses:
 
    ```yaml
          - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -163,8 +165,8 @@ steps themselves have not run, since nothing is published yet.
 Done when the CI file is in the change, check passed here (or, without the program, the user knows
 the first CI run is the first check), the user saw the change and said yes before anything was
 pushed, and the first CI run's soundline step ended with a last line that starts `soundline: ok:`,
-in its log and its job summary. When the soundline repository is not published yet, or you cannot
-see the run, say "not run in CI yet" and why, rather than calling it done.
+in its log and its job summary. When soundline has no release yet, or you cannot see the run, say
+"not run in CI yet" and why, rather than calling it done.
 
 ## When check passes here and fails in CI
 
@@ -201,8 +203,8 @@ cannot fail is worse than none, since people stop looking.
 
 ## What to copy
 
-The soundline repository, https://github.com/ravistakumar/soundline, is not published yet; the
-last three paths below are in it.
+`docs/action.md`, `.github/workflows/ci.yml` and `action.yml` below are in the soundline
+repository, https://github.com/ravistakumar/soundline.
 
 | To | Copy |
 | --- | --- |

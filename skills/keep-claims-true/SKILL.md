@@ -37,8 +37,7 @@ and adds a test.
   go install github.com/ravistakumar/soundline/cmd/soundline@latest
   ```
 
-  The soundline repository is not published yet, so that works only once it is; in a copy of the
-  soundline source, `go install ./cmd/soundline` installs the code at hand.
+  In a copy of the soundline source, `go install ./cmd/soundline` installs the code at hand.
 - Without the program, work from the log: run each failing entry's command by hand as check does
   ("Without the program" below), fix, and let CI run check again. You cannot write the page or see
   the whole check green here: say so in your report.
@@ -159,16 +158,18 @@ Then run `soundline check`: it must exit 0 before the change is done.
 
 ## The failures you will meet most
 
-`E-LIMIT-PASSED`: a limit no longer holds.
+`E-LIMIT-PASSED`: a limit's case passed.
 
 ```text
 FAIL  limit tabs: the case passed: the limit no longer holds; make sure the change that made it pass is wanted, then delete the limit and its case [E-LIMIT-PASSED]
 ```
 
-The case passed, so the project now does what the limit says it does not. When that was the
-point of the change, delete the limit and its case, remove its item from the limits list in the
-docs if there is one, and add a claim with a test for the new behaviour, all with the user's
-agreement. When it was not, the code changed behaviour by accident: fix the code.
+First run the case by hand and make sure it still tests the limit: a case that runs nothing, such
+as a test filter that matches no test, exits 0 too, and then it is the case that needs the fix, not
+the limit. When it does test the limit, the project now does what the limit says it does not. When
+that was the point of the change, delete the limit and its case, remove its item from the limits
+list in the docs if there is one, and add a claim with a test for the new behaviour, all with the
+user's agreement. When it was not, the code changed behaviour by accident: fix the code.
 
 `E-COUNT-MISMATCH`: a number in the docs is out of date.
 
@@ -222,11 +223,12 @@ T=$(mktemp -d "${TMPDIR:-/tmp}/claims.XXXXXX")   # a new folder; put the run val
 grep -n -F -e 'TEXT' "${T:?}/out.txt"
 ```
 
-A claim holds when it exits 0 and the output has every `passes-with` text; a limit when it exits
-1 to 125 (exactly `exit`, when set) and the output has every `fails-with` text; a count when it
-exits 0 and its standard output alone (`2> /dev/null`) is one whole number that every `in` place
-shows; a suite when it exits 0. `-e` keeps a text that starts with `-` from being read as an
-option. Writing the page needs the program.
+A claim holds when it exits 0 and the output has every `passes-with` text; a limit when it exits 1
+to 125 (exactly `exit`, when set) and the output has every `fails-with` text; a count when it exits
+0 and its standard output alone (`2> /dev/null`) is one whole number that every `in` place shows; a
+suite when it exits 0 and, with `go-test-json` or `junit-xml`, its results record no failed test
+and at least one test passed or failed. `-e` keeps a text that starts with `-` from being read as
+an option. Writing the page needs the program.
 
 ## Shortcuts that are not allowed
 
@@ -252,8 +254,8 @@ the entry, its code, its output and what you tried.
 
 ## What to copy
 
-The soundline repository, https://github.com/ravistakumar/soundline, is not published yet; the
-paths below are in it.
+The `docs/` and `examples/` paths below are in the soundline repository,
+https://github.com/ravistakumar/soundline.
 
 | To | Open |
 | --- | --- |

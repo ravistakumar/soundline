@@ -111,9 +111,9 @@ Something that does not work, or is not claimed, with a case that shows it.
 | `exit` | The status the case must end with, from 1 to 255 but not 126 or 127, which mean the command could not run. Optional; without it, any status from 1 to 125 is right. |
 
 `soundline check` fails a limit whose case exits 0 (the limit no longer holds: delete the limit
-and its case), and a case that fails for another reason: a `fails-with` text is missing, the
-status is not `exit`, it could not run (status 126 or 127), or it was stopped by a signal or its
-timeout.
+and its case; or the case ran nothing, such as a test filter that matches no test: fix the case),
+and a case that fails for another reason: a `fails-with` text is missing, the status is not `exit`,
+it could not run (status 126 or 127), or it was stopped by a signal or its timeout.
 
 ### count
 
@@ -146,8 +146,9 @@ A test run that check reads to find the skipped tests.
 | `junit-xml` | JUnit XML; a `<testcase>` with a `<skipped>` element was skipped | its `name` attribute; `classname.name` matches too |
 | `lines` | one skipped test's name per line of standard output; blank lines are ignored | the line |
 
-A go-test-json or junit-xml suite in which no test passed or failed fails. A lines suite is not
-checked for that.
+A go-test-json or junit-xml suite fails when its results record a failed test, even when its command
+exits 0 (`E-SUITE-FAILED`), and when no test passed or failed (`E-SUITE-EMPTY`). A lines suite is
+checked for neither.
 
 ### skip
 
@@ -175,9 +176,10 @@ each space turned into a hyphen, as on GitHub: `## Known limits` is `known-limit
 
 Each command runs with `/bin/sh -c`, in the folder that holds CLAIMS, with the caller's
 environment and nothing on standard input, one at a time, in file order. A command that runs past
-its timeout is stopped, with every process it started. Standard output and standard error are read
-together for `passes-with` and `fails-with`; a count's number and a suite's results are read from
-standard output alone. `lint`, `page`, `list`, `stamp`, `init` and `version` run no command.
+its timeout is stopped, with the processes it started that stayed in its process group. Standard
+output and standard error are read together for `passes-with` and `fails-with`; a count's number and
+a suite's results are read from standard output alone. `lint`, `page`, `list`, `stamp`, `init` and
+`version` run no command.
 
 ## Lint codes
 

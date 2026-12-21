@@ -33,7 +33,7 @@ command -v go && go version
 ```
 
 - With `soundline` on PATH, `soundline version` prints `soundline` and its version, such as
-  `soundline v0.1.0`; a build from a copy of the source may print a pseudo-version or
+  `soundline v0.1.0`; a build of source that has no release may print a pseudo-version or
   `soundline dev`. The program lints the file, runs the checks and writes the page.
 - Without it, ask the user before you install anything. soundline is built with Go 1.25 or later,
   so `go version` must say `go1.25` or later. With their yes:
@@ -42,11 +42,10 @@ command -v go && go version
   go install github.com/ravistakumar/soundline/cmd/soundline@latest
   ```
 
-  The soundline repository is not published yet, so this works only once it is. In a copy of the
-  soundline source, `go install ./cmd/soundline` installs the code at hand. Either puts the
-  program in `$(go env GOPATH)/bin`, or in `$GOBIN` when that is set; when `command -v soundline`
-  still prints nothing, that folder is not on PATH: tell the user, and change no shell profile
-  without their yes.
+  In a copy of the soundline source, `go install ./cmd/soundline` installs the code at hand.
+  Either puts the program in `$(go env GOPATH)/bin`, or in `$GOBIN` when that is set; when
+  `command -v soundline` still prints nothing, that folder is not on PATH: tell the user, and
+  change no shell profile without their yes.
 - When there is no Go, or the user says no, work by hand: "Running a command as check runs it"
   below says how. You can draft the whole file and run every command, but you cannot lint it for
   sure or write the page. Say so in your report.
@@ -91,13 +90,15 @@ All output below is from real runs on a copy of it.
    numbers:
 
    ```sh
-   grep -n -i -E 'does not|doesn.t|not supported|unsupported|cannot|only ' README.md docs/*.md
-   grep -n -E '(^|[^0-9.])[0-9][0-9,]*[[:space:]]+[a-z]' README.md docs/*.md
+   find -H README.md docs -maxdepth 1 -name '*.md' -exec \
+     grep -n -i -E 'does not|doesn.t|not supported|unsupported|cannot|only ' /dev/null {} +
+   find -H README.md docs -maxdepth 1 -name '*.md' -exec \
+     grep -n -E '(^|[^0-9.])[0-9][0-9,]*[[:space:]]+[a-z]' /dev/null {} +
    ```
 
-   The second prints each line with a number followed by a word, such as `3 tests` or
-   `140 rules`, and passes over versions such as `v1.2`. Skipped tests come from running the
-   tests, in step 7.
+   Without a `docs` folder, `find` says that it is missing and both still search `README.md`. The
+   second prints each line with a number followed by a word, such as `3 tests` or `140 rules`, and
+   passes over versions such as `v1.2`. Skipped tests come from running the tests, in step 7.
 3. Give each claim a level: the level its evidence supports, never a higher one. The table in
    "Levels" below says what each needs. `soundline check` cannot tell a proof from a test, or a
    good test from a poor one: it runs the command, and the page prints the level beside it. So
@@ -211,10 +212,11 @@ All output below is from real runs on a copy of it.
    | the names of skipped tests, one per line | `lines` | a short script, as in `references/test-runners.md` |
 
    The suite's command must exit 0, so every test it runs must pass. A go-test-json or junit-xml
-   suite in which no test passed or failed fails; a lines suite is not checked for that, so make
-   its script exit 1 when no test ran. Run the suite, list every skipped test, and add a skip
-   named by the test's name (the full name, such as `example.com/wordcount.TestLargeFile`, works
-   too):
+   suite also fails when its results record a failed test, even when its command exits 0
+   (`E-SUITE-FAILED`), and when no test passed or failed. A lines suite is checked for neither, so
+   make its script exit 1 when a test failed or no test ran. Run the suite, list every skipped
+   test, and add a skip named by the test's name (the full name, such as
+   `example.com/wordcount.TestLargeFile`, works too):
 
    ```text
    == suite go
@@ -366,7 +368,7 @@ Without the program, this is the whole check, entry by entry:
 | claim, proved or tested | the command exits 0 and its output holds every `passes-with` text |
 | limit | the case exits 1 to 125 (exactly `exit`, when set) and its output holds every `fails-with` text |
 | count | the command exits 0 and prints one whole number, and every `in` text, with that number for `{}`, is in its document; read the document, since `grep` misses a sentence that wraps |
-| suite | the command exits 0; for go-test-json and junit-xml, at least one test passed or failed |
+| suite | the command exits 0; for go-test-json and junit-xml, its results record no failed test, and at least one test passed or failed |
 | skip | a suite skipped the test, unless the skip is optional; and every skipped test has a skip |
 | argued | the file exists, and so does the heading named after `#` |
 | trusted | each file exists |
@@ -456,8 +458,8 @@ the wrong ones; `docs/checks.md` in the soundline repository has every check and
 
 ## What to copy
 
-The soundline repository, https://github.com/ravistakumar/soundline, is not published yet; the
-paths below are in it.
+The `docs/` and `examples/` paths below are in the soundline repository,
+https://github.com/ravistakumar/soundline.
 
 | To | Copy |
 | --- | --- |
