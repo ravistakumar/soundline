@@ -124,8 +124,26 @@ func TestWriteReplacing(t *testing.T) {
 		t.Errorf("through a link: %v %v %q", info, err, readFile(t, target))
 	}
 
-	// When the folder cannot be written, the file stays as it was.
-	ro := filepath.Join(dir, "ro")
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var names []string
+	for _, e := range entries {
+		names = append(names, e.Name())
+	}
+	if strings.Join(names, " ") != "CLAIMS GREEN.md link.md target.md" {
+		t.Errorf("files left in the folder: %v", names)
+	}
+}
+
+// TestWriteReplacingReadOnlyFolder: when the folder cannot be written, the write fails and the file
+// stays as it was.
+func TestWriteReplacingReadOnlyFolder(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root can write into a read-only folder")
+	}
+	ro := filepath.Join(t.TempDir(), "ro")
 	mkdir(t, ro)
 	kept := filepath.Join(ro, "CLAIMS")
 	writeFile(t, kept, "kept\n")
@@ -138,18 +156,6 @@ func TestWriteReplacing(t *testing.T) {
 	}
 	if readFile(t, kept) != "kept\n" {
 		t.Errorf("the file after a failed write: %q", readFile(t, kept))
-	}
-
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var names []string
-	for _, e := range entries {
-		names = append(names, e.Name())
-	}
-	if strings.Join(names, " ") != "CLAIMS GREEN.md link.md ro target.md" {
-		t.Errorf("files left in the folder: %v", names)
 	}
 }
 

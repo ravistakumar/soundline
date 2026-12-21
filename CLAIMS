@@ -161,3 +161,12 @@ in: README.md: {} Go test functions
 == suite go
 run: go test -json ./...
 format: go-test-json
+
+# Two tests skip themselves when they run as root, as in some containers; elsewhere they run.
+== skip TestUnreadableFile
+because: It needs a file that it cannot read, and root can read every file, so it skips itself when it runs as root.
+optional: yes
+
+== skip TestWriteReplacingReadOnlyFolder
+because: It needs a folder that it cannot write into, and root can write into every folder, so it skips itself when it runs as root.
+optional: yes

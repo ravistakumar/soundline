@@ -3,7 +3,7 @@
 <!-- Written by soundline page from CLAIMS. Do not edit: change CLAIMS, then run soundline page. -->
 
 When `soundline check` passes, every check on this page held on that run: 14 claims, of which 13 are
-checked by a command, 4 limits, 6 numbers in the documents and 0 skipped tests. Anything not on this
+checked by a command, 4 limits, 6 numbers in the documents and 2 skipped tests. Anything not on this
 page is not claimed. `soundline check` also fails when this page is out of date.
 
 ## Limits
@@ -66,7 +66,13 @@ command and fails when the document says another number.
 
 ## Skipped tests
 
-No test is skipped: `soundline check` fails when a suite skips a test.
+Each of these tests is skipped, for the reason given. `soundline check` fails when a suite skips a
+test that is not listed here, or does not skip one listed for every run.
+
+| Test | Why it is skipped | Skipped on |
+| --- | --- | --- |
+| `TestUnreadableFile` | It needs a file that it cannot read, and root can read every file, so it skips itself when it runs as root. | some runs |
+| `TestWriteReplacingReadOnlyFolder` | It needs a folder that it cannot write into, and root can write into every folder, so it skips itself when it runs as root. | some runs |
 
 Read from: suite go (`go test -json ./...`), whose command must exit 0.
 

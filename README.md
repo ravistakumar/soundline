@@ -348,7 +348,7 @@ own [CLAIMS](CLAIMS), so `soundline check` fails if it goes out of date.
 - soundline has 34 error codes, every one described in [docs/checks.md](docs/checks.md). A `CLAIMS`
   file has 5 kinds of entry and a claim has one of 5 levels of evidence, as
   [docs/format.md](docs/format.md) describes.
-- The tests: 202 Go test functions, with fixtures for every malformed-file error, run with `-race`.
+- The tests: 203 Go test functions, with fixtures for every malformed-file error, run with `-race`.
   A fuzz test of the parser ran for 30 seconds without a failure.
 - Run on macOS (Apple silicon) with Go 1.27.0: `make check`, the end-to-end script
   [scripts/e2e.sh](scripts/e2e.sh) under sh, bash 3.2 and dash, and `make demo-check`.
