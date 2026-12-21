@@ -101,13 +101,16 @@ func TestChildKilledBySignalGivesAStatus(t *testing.T) {
 	}
 }
 
+// This test and the others with the timeout startTime need the shell to have printed its line or
+// set its trap before the timeout; startTime says why it is that long. What waits WaitDelay after
+// the timeout takes at least startTime+WaitDelay, so that is the bound between the two cases.
 func TestTimeoutStopsTheBackgroundChild(t *testing.T) {
-	r, took := runScript(t, Command{Script: "sleep 30 & echo $!; sleep 30", Timeout: 300 * time.Millisecond})
+	r, took := runScript(t, Command{Script: "sleep 30 & echo $!; sleep 30", Timeout: startTime})
 	if !r.TimedOut {
 		t.Errorf("timed out %v, want true", r.TimedOut)
 	}
 	// A child that held the pipe would keep run waiting WaitDelay after the timeout.
-	if took >= WaitDelay {
+	if took >= startTime+WaitDelay {
 		t.Errorf("Run took %v: the background child held the pipe after the timeout", took)
 	}
 	waitGone(t, firstPID(t, r.Output))
@@ -126,11 +129,11 @@ func TestShellExitStopsTheBackgroundChild(t *testing.T) {
 }
 
 func TestKillWhenTermIsIgnored(t *testing.T) {
-	r, took := runScript(t, Command{Script: "trap '' TERM; sleep 30 & echo $!; sleep 30", Timeout: 200 * time.Millisecond})
+	r, took := runScript(t, Command{Script: "trap '' TERM; sleep 30 & echo $!; sleep 30", Timeout: startTime})
 	if !r.TimedOut || r.Signal != "SIGKILL" {
 		t.Errorf("timed out %v, signal %q; want true, SIGKILL", r.TimedOut, r.Signal)
 	}
-	if took < WaitDelay || took >= WaitDelay+10*time.Second {
+	if took < startTime+WaitDelay || took >= startTime+WaitDelay+10*time.Second {
 		t.Errorf("Run took %v; want SIGKILL %v after SIGTERM, and a prompt return after it", took, WaitDelay)
 	}
 	waitGone(t, firstPID(t, r.Output))
@@ -172,11 +175,11 @@ echo shell done`
 // A script that traps SIGTERM and exits 0 after its timeout still timed out: it did not finish in
 // time, however it ended.
 func TestTimeoutThenExitZero(t *testing.T) {
-	r, took := runScript(t, Command{Script: "trap 'echo stopping; exit 0' TERM; sleep 30 & wait", Timeout: 200 * time.Millisecond})
+	r, took := runScript(t, Command{Script: "trap 'echo stopping; exit 0' TERM; sleep 30 & wait", Timeout: startTime})
 	if !r.TimedOut || r.Passed() || r.Exit != 0 {
 		t.Errorf("timed out %v, passed %v, exit %d; want true, false, 0", r.TimedOut, r.Passed(), r.Exit)
 	}
-	if took >= WaitDelay {
+	if took >= startTime+WaitDelay {
 		t.Errorf("Run took %v: the background sleep held the pipe after the shell exited", took)
 	}
 	if r.Output != "stopping\n" {

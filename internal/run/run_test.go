@@ -27,6 +27,11 @@ func runScript(t *testing.T, c Command) (Result, time.Duration) {
 	return r, time.Since(start)
 }
 
+// startTime is the timeout of the tests that need the script to print a line or set a trap before
+// it is stopped. A loaded machine can stall a new shell for some hundred milliseconds, so it is a
+// whole second.
+const startTime = time.Second
+
 // bigScript prints 200,000 lines of 12 bytes: 2,400,000 bytes, more than MaxOutput.
 const bigScript = `awk 'BEGIN { for (i = 0; i < 200000; i++) printf "line %06d\n", i }'`
 
@@ -195,16 +200,16 @@ func TestStatusesThatMeanCannotRun(t *testing.T) {
 }
 
 func TestTimeout(t *testing.T) {
-	r, took := runScript(t, Command{Script: "echo started; sleep 30", Timeout: 200 * time.Millisecond})
+	r, took := runScript(t, Command{Script: "echo started; sleep 30", Timeout: startTime})
 	if !r.TimedOut || r.Interrupted || r.Passed() {
 		t.Errorf("timed out %v, interrupted %v, passed %v; want true, false, false", r.TimedOut, r.Interrupted, r.Passed())
 	}
-	// Had SIGTERM not stopped sleep, run would have sent SIGKILL WaitDelay later. Any time below
-	// that proves the point and leaves a loaded machine room.
-	if took >= WaitDelay {
+	// Had SIGTERM not stopped sleep, Run would have sent SIGKILL WaitDelay after the timeout. Any
+	// time below that proves the point and leaves a loaded machine room.
+	if took >= startTime+WaitDelay {
 		t.Errorf("Run took %v; SIGTERM should have stopped sleep at once, well before SIGKILL", took)
 	}
-	if r.Duration < 200*time.Millisecond {
+	if r.Duration < startTime {
 		t.Errorf("duration %v, want at least the timeout", r.Duration)
 	}
 	if r.Output != "started\n" {
