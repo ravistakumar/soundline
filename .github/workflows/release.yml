@@ -1,7 +1,8 @@
 name: Release
 
-# A pushed tag v* runs the checks of ci.yml again, builds the archives with scripts/dist.sh and
-# creates a draft release with them, SHA256SUMS and the tag's CHANGELOG.md section as its notes.
+# A pushed tag v* runs the check job of ci.yml again (not its other jobs), builds the archives with
+# scripts/dist.sh and creates a draft release with them, SHA256SUMS and the tag's CHANGELOG.md
+# section as its notes.
 # It never publishes the release and never marks it latest: the maintainer reviews the draft and
 # publishes it (docs/releasing.md).
 

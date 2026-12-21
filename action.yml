@@ -38,9 +38,9 @@ runs:
         go version
 
     # GOTOOLCHAIN=auto lets a Go older than the one in go.mod fetch the Go that go.mod names.
-    # GOFLAGS, GOWORK, GOOS and GOARCH are cleared in the environment, so that a job that sets them
-    # for its own code still builds a soundline for this runner; settings saved with go env -w
-    # still apply. CGO is off, so no C compiler is needed.
+    # GOFLAGS, GOOS and GOARCH are set empty and GOWORK is set to off in the environment, so that a
+    # job that sets them for its own code still builds a soundline for this runner; settings saved
+    # with go env -w still apply. CGO is off, so no C compiler is needed.
     - name: Build soundline
       shell: sh
       env:
