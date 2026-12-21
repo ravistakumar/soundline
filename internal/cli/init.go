@@ -36,7 +36,7 @@ func initCmd(e *env, args []string) int {
 	if code, done := e.noOperands("init", ops); done {
 		return code
 	}
-	content, wrote := initContent(filepath.Dir(*file))
+	content, wrote, found := initContent(filepath.Dir(*file))
 	// O_EXCL refuses a file that exists, even a link to nothing, at the moment of writing.
 	w, err := os.OpenFile(*file, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 	if errors.Is(err, fs.ErrExist) {
@@ -53,24 +53,29 @@ func initCmd(e *env, args []string) int {
 		return e.fail("init: cannot write %s: %v", *file, cause(err))
 	}
 	fmt.Fprintf(e.stdout, "soundline: init: wrote %s: %s\n", *file, wrote)
-	fmt.Fprintf(e.stdout, "next: soundline page%s, then soundline check%s\n", fileFlag(*file), fileFlag(*file))
+	first := ""
+	if !found {
+		first = fmt.Sprintf("put your test command in %s, then ", *file)
+	}
+	fmt.Fprintf(e.stdout, "next: %ssoundline page%s, then soundline check%s\n", first, fileFlag(*file), fileFlag(*file))
 	return exitOK
 }
 
-// initContent returns the CLAIMS file init writes for the project in dir, and what it holds in a
-// few words. The claim's command is the project's usual way to run its tests.
-func initContent(dir string) (content, wrote string) {
+// initContent returns the CLAIMS file init writes for the project in dir, what it holds in a few
+// words, and whether a test command was found. The claim's command is the project's usual way to
+// run its tests, or exit 1 when none was found.
+func initContent(dir string) (content, wrote string, found bool) {
 	switch {
 	case isFile(filepath.Join(dir, "go.mod")):
 		return initHead + "run: go test ./...\n\n== suite go\nrun: go test -json ./...\nformat: go-test-json\n",
-			"the claim tests-pass (go test ./...) and the suite go (go test -json ./...)"
+			"the claim tests-pass (go test ./...) and the suite go (go test -json ./...)", true
 	case isFile(filepath.Join(dir, "package.json")):
-		return initHead + "run: npm test\n", "the claim tests-pass (npm test)"
+		return initHead + "run: npm test\n", "the claim tests-pass (npm test)", true
 	case hasTestTarget(dir):
-		return initHead + "run: make test\n", "the claim tests-pass (make test)"
+		return initHead + "run: make test\n", "the claim tests-pass (make test)", true
 	}
 	return initHead + "# Replace exit 1 with the command that runs the tests.\nrun: exit 1\n",
-		"the claim tests-pass, whose command is exit 1: replace it with the command that runs the tests"
+		"the claim tests-pass, whose command is exit 1: replace it with the command that runs the tests", false
 }
 
 // hasTestTarget reports whether the makefile that make reads in dir has a rule for test.

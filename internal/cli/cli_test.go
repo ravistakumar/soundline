@@ -204,6 +204,7 @@ func TestVersion(t *testing.T) {
 
 func TestInit(t *testing.T) {
 	head := initHead
+	noCommand := head + "# Replace exit 1 with the command that runs the tests.\nrun: exit 1\n"
 	tests := []struct {
 		name  string
 		files map[string]string
@@ -214,11 +215,9 @@ func TestInit(t *testing.T) {
 		{"node", map[string]string{"package.json": "{}", "Makefile": "test:\n\ttrue\n"}, head + "run: npm test\n"},
 		{"make", map[string]string{"Makefile": "build:\n\ttrue\n\ntest: build\n\ttrue\n"}, head + "run: make test\n"},
 		{"make with a double-colon rule", map[string]string{"Makefile": "test::\n\ttrue\n"}, head + "run: make test\n"},
-		{"make without a test target", map[string]string{"Makefile": "build:\n\ttrue\ntest := 1\ntesting:\n\ttrue\n"},
-			head + "# Replace exit 1 with the command that runs the tests.\nrun: exit 1\n"},
-		{"GNUmakefile first", map[string]string{"GNUmakefile": "all:\n\ttrue\n", "Makefile": "test:\n\ttrue\n"},
-			head + "# Replace exit 1 with the command that runs the tests.\nrun: exit 1\n"},
-		{"nothing", nil, head + "# Replace exit 1 with the command that runs the tests.\nrun: exit 1\n"},
+		{"make without a test target", map[string]string{"Makefile": "build:\n\ttrue\ntest := 1\ntesting:\n\ttrue\n"}, noCommand},
+		{"GNUmakefile first", map[string]string{"GNUmakefile": "all:\n\ttrue\n", "Makefile": "test:\n\ttrue\n"}, noCommand},
+		{"nothing", nil, noCommand},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -240,9 +239,13 @@ func TestInit(t *testing.T) {
 			if string(got) != tt.want {
 				t.Errorf("init wrote:\n%s\nwant:\n%s", got, tt.want)
 			}
+			next := "next: soundline page --file " + file + ", then soundline check --file " + file
+			if tt.want == noCommand {
+				next = "next: put your test command in " + file + ", then soundline page --file " + file + ", then soundline check --file " + file
+			}
 			lines := strings.Split(strings.TrimSuffix(r.stdout, "\n"), "\n")
 			if len(lines) != 2 || !strings.HasPrefix(lines[0], "soundline: init: wrote "+file+": the claim tests-pass") ||
-				lines[1] != "next: soundline page --file "+file+", then soundline check --file "+file {
+				lines[1] != next {
 				t.Errorf("init printed:\n%s", r.stdout)
 			}
 			if f, problems := claims.Parse(file, got); len(problems) > 0 || f.Lookup("tests-pass") == nil {
@@ -269,7 +272,7 @@ func TestInit(t *testing.T) {
 		dir := t.TempDir()
 		t.Chdir(dir)
 		r := run(t, "init")
-		if r.code != 0 || !strings.HasPrefix(r.stdout, "soundline: init: wrote CLAIMS: ") || !strings.HasSuffix(r.stdout, "\nnext: soundline page, then soundline check\n") {
+		if r.code != 0 || !strings.HasPrefix(r.stdout, "soundline: init: wrote CLAIMS: ") || !strings.HasSuffix(r.stdout, "\nnext: put your test command in CLAIMS, then soundline page, then soundline check\n") {
 			t.Errorf("init: %+v", r)
 		}
 		if _, err := os.Stat(filepath.Join(dir, "CLAIMS")); err != nil {
@@ -277,6 +280,15 @@ func TestInit(t *testing.T) {
 		}
 		if r := run(t, "init"); r.code != 2 {
 			t.Errorf("a second init: %+v", r)
+		}
+
+		// With a test command found, the next step is the page.
+		dir = t.TempDir()
+		t.Chdir(dir)
+		writeFile(t, filepath.Join(dir, "package.json"), "{}")
+		r = run(t, "init")
+		if r.code != 0 || !strings.HasPrefix(r.stdout, "soundline: init: wrote CLAIMS: ") || !strings.HasSuffix(r.stdout, "\nnext: soundline page, then soundline check\n") {
+			t.Errorf("init with a test command: %+v", r)
 		}
 	})
 }

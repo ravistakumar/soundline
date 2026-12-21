@@ -11,7 +11,8 @@
 #   4. check --json parses (with python3, when there is one), --only, --summary
 #   5. lint, page, list and stamp run no command
 #   6. page refuses to write through a symbolic link
-#   7. init writes a file that lints, and never writes over one
+#   7. init writes a file that lints, and never writes over one; without a test command to find, it
+#      says to put one in
 #   8. version, an unknown command
 #
 # The script stops at the first check that fails and says why. It writes only under a temporary
@@ -452,6 +453,16 @@ cp "$fresh/CLAIMS" "$tmp/init-before"
 run "$fresh" init
 expect_exit 2
 cmp -s "$fresh/CLAIMS" "$tmp/init-before" || fail "init changed a CLAIMS file that existed"
+
+step "init in an empty folder says to put in the test command"
+empty="$tmp/empty"
+mkdir "$empty"
+run "$empty" init
+expect_exit 0
+[ "$last" = "next: put your test command in CLAIMS, then soundline page, then soundline check" ] ||
+	fail "init's last line in an empty folder: $last"
+run "$empty" lint
+expect_exit 0
 
 step "version and an unknown command"
 run "$tmp" version
