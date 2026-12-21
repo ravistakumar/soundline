@@ -34,7 +34,7 @@ shown.
 | empty-run-fails | A suite in which no test passed or failed fails the build, and so does a report the run did not write. | `go test -run '^TestEmptyRunFails$' -v ./internal/check`, which must print `--- PASS: TestEmptyRunFails` |
 | skips-both-ways | A skipped test that no skip names fails the build, and so does a skip whose test ran. | `go test -run '^TestSkipsBothWays$' -v ./internal/check`, which must print `--- PASS: TestSkipsBothWays` |
 | page-from-claims | The page comes from CLAIMS alone, the same bytes on every machine. | `go test -run '^TestRenderIsTheSameInEveryFolder$' -v ./internal/page`, which must print `--- PASS: TestRenderIsTheSameInEveryFolder` |
-| only-check-runs | Only check runs the commands in a CLAIMS file; lint, page, list and stamp run none. | `go test -run '^TestRunsNothing$' -v ./internal/cli`, which must print `--- PASS: TestRunsNothing` |
+| only-check-runs | Only check runs the commands in a CLAIMS file; lint, page, list, stamp, init and version run none. | `go test -run '^TestRunsNothing$' -v ./internal/cli`, which must print `--- PASS: TestRunsNothing` |
 | lint-refuses-fixtures | lint refuses each malformed file in testdata/format/must-fail with the code and line it names. | `go test -run '^TestMustFailFiles$' -v ./internal/claims`, which must print `--- PASS: TestMustFailFiles` |
 | codes-documented | Every error code is described in docs/checks.md, and every code described there exists. | `go test -run '^TestCodesDocumented$' -v ./internal/check`, which must print `--- PASS: TestCodesDocumented` |
 | example-go-module | The Go example's CLAIMS checks green. | `go run ./cmd/soundline check --file examples/go-module/CLAIMS`, which must print `soundline: ok: all` |

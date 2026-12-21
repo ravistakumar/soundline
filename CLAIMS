@@ -54,7 +54,7 @@ run: go test -run '^TestRenderIsTheSameInEveryFolder$' -v ./internal/page
 passes-with: --- PASS: TestRenderIsTheSameInEveryFolder
 
 == claim only-check-runs
-says: Only check runs the commands in a CLAIMS file; lint, page, list and stamp run none.
+says: Only check runs the commands in a CLAIMS file; lint, page, list, stamp, init and version run none.
 level: tested
 run: go test -run '^TestRunsNothing$' -v ./internal/cli
 passes-with: --- PASS: TestRunsNothing
