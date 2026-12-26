@@ -2,7 +2,7 @@
 
 Instructions for coding agents, and the people working with them, who change **this repository**.
 People should also read [CONTRIBUTING.md](CONTRIBUTING.md). To use soundline from an agent instead,
-see the [README](README.md#using-soundline-from-a-coding-agent).
+see the [guide](docs/agents.md).
 
 soundline checks a repository's `CLAIMS` file and writes the page on what passing CI proves
 there. Its value is that green never means more than what was checked: people read the page
@@ -114,4 +114,4 @@ no line saying that a tool wrote the change. The person who submits a change ans
 v0.1 is not released. The checks, the page and the command line are tested on macOS by hand; CI runs
 them on macOS and Linux. The Action has not been used from another repository: soundline's own CI runs
 it from its checkout, as `uses: ./`. The skills' trigger tests have not been run with a real
-agent. The README's [Measured](README.md#measured) section says what was run, and where.
+agent. [docs/measured.md](docs/measured.md) says what was run, and where.

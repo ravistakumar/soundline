@@ -14,6 +14,8 @@ binary, standard library only, for macOS and Linux.
 
 ### Added
 
+- **A 34 second film** of the whole flow at the top of a shorter README (`docs/film.gif`,
+  `docs/film.mp4`); the details moved to pages in `docs/`.
 - **The CLAIMS format**, format 1, on one page in `docs/format.md`: file keys, then entries of the
   kinds `claim`, `limit`, `count`, `suite` and `skip`, as plain `key: value` lines under
   `== KIND NAME` headings, with indented blocks for commands that need more than one line.

@@ -131,32 +131,32 @@ fails-with: E-SUITE-OUTPUT
 == count error-codes
 says: The error codes.
 run: cat internal/claims/codes.go internal/check/codes.go | grep -c '= "E-'
-in: README.md: soundline has {} error codes
+in: docs/measured.md: soundline has {} error codes
 
 == count kinds
 says: The kinds of entry in a CLAIMS file.
 run: grep -c 'Kind = "' internal/claims/model.go
-in: README.md: {} kinds of entry
+in: docs/measured.md: {} kinds of entry
 
 == count levels
 says: The levels of evidence a claim can have.
 run: grep -c 'Level = "' internal/claims/model.go
-in: README.md: {} levels of evidence,
+in: docs/measured.md: {} levels of evidence,
 
 == count examples
 says: The example repositories with a CLAIMS file.
 run: ls examples/*/CLAIMS | wc -l
-in: README.md: {} example repositories under
+in: docs/measured.md: {} example repositories under
 
 == count skills
 says: The Agent Skills.
 run: ls skills/*/SKILL.md | wc -l
-in: README.md: {} Agent Skills
+in: docs/measured.md: {} Agent Skills
 
 == count test-functions
 says: The Go test functions in soundline.
 run: go test -list '.*' ./... | grep -c -E '^(Test|Fuzz|Example)'
-in: README.md: {} Go test functions
+in: docs/measured.md: {} Go test functions
 
 == suite go
 run: go test -json ./...

@@ -1,5 +1,7 @@
 # Demo: what soundline catches when an agent changes a repository
 
+![The demo in a terminal: a green check, a change that breaks three claims, the fixes, and green again](../../docs/demo.gif)
+
 From the root of a soundline clone, this takes a few seconds once Go has its build cache:
 
 ```sh
@@ -13,8 +15,8 @@ look at the files. It copies only the example's own files, so build leftovers in
 cannot change the run. Nothing in the repository is changed. When a soundline command ends with
 another exit status than the story expects, the demo stops with an error.
 
-The full output is in [transcript.txt](transcript.txt). The image at the top of the project's
-README, [docs/demo.gif](../../docs/demo.gif), is drawn from that file alone.
+The full output is in [transcript.txt](transcript.txt). The recording
+above, [docs/demo.gif](../../docs/demo.gif), is drawn from that file alone.
 
 ## What each step shows
 

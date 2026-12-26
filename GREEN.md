@@ -57,12 +57,12 @@ command and fails when the document says another number.
 
 | ID | What is counted | Command | Written in |
 | --- | --- | --- | --- |
-| error-codes | The error codes. | `cat internal/claims/codes.go internal/check/codes.go \| grep -c '= "E-'` | `soundline has {} error codes` in [README.md](README.md) |
-| kinds | The kinds of entry in a CLAIMS file. | `grep -c 'Kind = "' internal/claims/model.go` | `{} kinds of entry` in [README.md](README.md) |
-| levels | The levels of evidence a claim can have. | `grep -c 'Level = "' internal/claims/model.go` | `{} levels of evidence,` in [README.md](README.md) |
-| examples | The example repositories with a CLAIMS file. | `ls examples/*/CLAIMS \| wc -l` | `{} example repositories under` in [README.md](README.md) |
-| skills | The Agent Skills. | `ls skills/*/SKILL.md \| wc -l` | `{} Agent Skills` in [README.md](README.md) |
-| test-functions | The Go test functions in soundline. | `go test -list '.*' ./... \| grep -c -E '^(Test\|Fuzz\|Example)'` | `{} Go test functions` in [README.md](README.md) |
+| error-codes | The error codes. | `cat internal/claims/codes.go internal/check/codes.go \| grep -c '= "E-'` | `soundline has {} error codes` in [docs/measured.md](docs/measured.md) |
+| kinds | The kinds of entry in a CLAIMS file. | `grep -c 'Kind = "' internal/claims/model.go` | `{} kinds of entry` in [docs/measured.md](docs/measured.md) |
+| levels | The levels of evidence a claim can have. | `grep -c 'Level = "' internal/claims/model.go` | `{} levels of evidence,` in [docs/measured.md](docs/measured.md) |
+| examples | The example repositories with a CLAIMS file. | `ls examples/*/CLAIMS \| wc -l` | `{} example repositories under` in [docs/measured.md](docs/measured.md) |
+| skills | The Agent Skills. | `ls skills/*/SKILL.md \| wc -l` | `{} Agent Skills` in [docs/measured.md](docs/measured.md) |
+| test-functions | The Go test functions in soundline. | `go test -list '.*' ./... \| grep -c -E '^(Test\|Fuzz\|Example)'` | `{} Go test functions` in [docs/measured.md](docs/measured.md) |
 
 ## Skipped tests
 

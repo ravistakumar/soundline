@@ -10,7 +10,11 @@ Not released yet: there is no version tag, so `@latest` installs the newest comm
 
 ## Docs
 
-- [README](https://raw.githubusercontent.com/ravistakumar/soundline/main/README.md): what it is, a CLAIMS file and what check prints, levels of evidence, limits, install, exit statuses, what it never does
+- [README](https://raw.githubusercontent.com/ravistakumar/soundline/main/README.md): what it is, a CLAIMS file and what check prints, limits, what it never does, status
+- [Install](https://raw.githubusercontent.com/ravistakumar/soundline/main/docs/install.md): the skills, the program and the plugins
+- [Using it from an agent](https://raw.githubusercontent.com/ravistakumar/soundline/main/docs/agents.md): output, JSON and exit statuses
+- [How it works](https://raw.githubusercontent.com/ravistakumar/soundline/main/docs/how-it-works.md): each check, the page and the levels of evidence
+- [Measured](https://raw.githubusercontent.com/ravistakumar/soundline/main/docs/measured.md): what was run and what was not
 - [The CLAIMS format](https://raw.githubusercontent.com/ravistakumar/soundline/main/docs/format.md): the whole format on one page, binding
 - [Checks and codes](https://raw.githubusercontent.com/ravistakumar/soundline/main/docs/checks.md): every check and every error code, with what it means and what to do
 - [The GitHub Action](https://raw.githubusercontent.com/ravistakumar/soundline/main/docs/action.md): inputs, whole workflows, pinning to a commit, pull requests from forks
