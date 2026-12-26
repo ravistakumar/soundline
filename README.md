@@ -38,9 +38,9 @@ soundline check    # every check; exit 0 only when all of them held
 ```
 
 > Status: v0.1, not released yet. The format, the checks, the page and the command line work and
-> are tested on macOS by hand and, since 2026-12-21, in CI on macOS and Linux on every push
-> ([first run](https://github.com/ravistakumar/soundline/actions/runs/50916036907)). The GitHub Action has not been used
-> from another repository, and the skills' trigger tests have not been run with a real agent. See
+> are tested on macOS by hand and, since 2026-12-21, in CI on macOS and Linux on every push to
+> `main` and every pull request ([first run](https://github.com/ravistakumar/soundline/actions/runs/50916036907)).
+> The GitHub Action has not been used from another repository, and the skills' trigger tests have not been run with a real agent. See
 > [Measured](#measured).
 
 ## Why
