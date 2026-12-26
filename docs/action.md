@@ -5,7 +5,7 @@ the result to the job summary. It is defined in [action.yml](../action.yml), at 
 repository.
 
 > There is no release yet, so there is no release commit to pin in the workflows below. The Action
-> has not been used from another repository. soundline's own CI is set up to run it from its own
+> has not been used from another repository. soundline's own CI runs it from its own
 > checkout, as `uses: ./` ([.github/workflows/ci.yml](../.github/workflows/ci.yml)).
 
 ## What it does

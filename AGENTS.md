@@ -111,7 +111,7 @@ no line saying that a tool wrote the change. The person who submits a change ans
 
 ## Where things stand
 
-v0.1 is not released. The checks, the page and the command line are tested on macOS by hand; Linux
-is left to CI. The Action has not been used from another repository: soundline's own CI is set up
-to run it from its checkout, as `uses: ./`. The skills' trigger tests have not been run with a real
+v0.1 is not released. The checks, the page and the command line are tested on macOS by hand; CI runs
+them on macOS and Linux. The Action has not been used from another repository: soundline's own CI runs
+it from its checkout, as `uses: ./`. The skills' trigger tests have not been run with a real
 agent. The README's [Measured](README.md#measured) section says what was run, and where.

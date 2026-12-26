@@ -38,8 +38,8 @@ soundline check    # every check; exit 0 only when all of them held
 ```
 
 > Status: v0.1, not released yet. The format, the checks, the page and the command line work and
-> are tested on macOS. Nothing was run on Linux by hand: CI is set up to run the same checks on
-> macOS and Linux, and the badge above shows its latest result. The GitHub Action has not been used
+> are tested on macOS by hand and, since 2026-12-21, in CI on macOS and Linux on every push
+> ([first run](https://github.com/ravistakumar/soundline/actions/runs/50916036907)). The GitHub Action has not been used
 > from another repository, and the skills' trigger tests have not been run with a real agent. See
 > [Measured](#measured).
 
@@ -149,7 +149,7 @@ make demo
 
 See [examples/demo](examples/demo/README.md) and the whole
 [transcript](examples/demo/transcript.txt). `make demo-check` fails when the output differs from
-the transcript by one byte, and CI is set up to run it on macOS and Linux.
+the transcript by one byte, and CI runs it on macOS and Linux.
 
 ## What check checks, and the page
 
@@ -342,7 +342,7 @@ workflows for a repository with Go and for one without, the inputs, and what to 
 requests from forks.
 
 There is no release yet, so there is no release commit to pin. The Action has not been used from
-another repository; soundline's own CI is set up to run it from its own checkout, as `uses: ./`.
+another repository; soundline's own CI runs it from its own checkout, as `uses: ./`.
 
 ## Examples
 
@@ -384,9 +384,10 @@ made by hand.
 - The steps of the GitHub Action, run by hand on macOS under sh and dash, with the variables a
   runner sets: on soundline's own `CLAIMS`, and on the Go example as a repository of its own.
 
-Left to CI, whose badge at the top of this page shows the latest result: everything on Linux; Go
-1.25, the oldest version `go.mod` allows (the `oldest-go` job); the Action on a GitHub runner, as
-`uses: ./`; and `govulncheck`.
+In CI on every push to `main` and every pull request, first green on 2026-12-21
+([run](https://github.com/ravistakumar/soundline/actions/runs/50916036907)): `make check`,
+the end-to-end script, the demo and the link check on Linux and macOS; Go 1.25.0, the oldest
+version `go.mod` allows; the Action on a GitHub runner, as `uses: ./`; and `govulncheck`.
 
 Not run anywhere yet: the Action from another repository; the skills' trigger tests with a real
 agent ([evals/](evals/README.md) says what was run in their place); the install lines for the
@@ -419,7 +420,7 @@ skills and the plugins; and the tests as root, where two of them skip themselves
 7. **It never depends on anything outside Go's standard library.**
 
 Each promise is backed by a test, or by a claim in soundline's own [CLAIMS](CLAIMS), which
-`make check` checks here and CI is set up to check on every push to `main` and every pull request.
+`make check` checks here and CI checks on every push to `main` and every pull request.
 [GREEN.md](GREEN.md), written from it, lists each claim with the command that checks it.
 
 ## Documentation
